@@ -4,13 +4,16 @@ if ( !defined( 'ABSPATH' ) ) exit;
 /*
 ///////////////////////////////////////////
 // 書き方
-// - Cocoon設定の値は get_skin_theme_options() の配列で固定する
-//   （ここに書いた項目は、Cocoon設定画面で「スキン制御」となり変更できなくなる）
+// - Cocoon設定の値は $_THEME_OPTIONS に配列で書いて固定する
+//   （Cocoon公式サンプルスキン skin-demo-php と同じ形）
+//   ここに書いた項目は、Cocoon設定画面で「スキン制御」となり変更できなくなる
 // - キーは設定名。親テーマ lib/page-settings/*-funcs.php の OP_* 定数の値で確認する
 // - 各値には、設定画面での場所と理由をコメントで書く
 //     例）
 //     // 全体 > サイトキーカラー（top2 のキー色）
 //     'site_key_color' => '#9c1c38',
+// - 値に __() などの翻訳関数を使う場合は、公式サンプルと同じく
+//   after_setup_theme で設定する（日本語の値をそのまま書くなら不要）
 // - 設定名がない項目だけ、下の「設定取得関数の上書き」で対応する
 //   （!function_exists で囲む。設定画面はロックされない）
 // - 有効にするには、Cocoon設定 > スキン で「jitsuwa」を選ぶ
@@ -20,12 +23,9 @@ if ( !defined( 'ABSPATH' ) ) exit;
 ///////////////////////////////////////////
 // Cocoon設定の固定値
 ///////////////////////////////////////////
-if ( !function_exists( 'get_skin_theme_options' ) ):
-function get_skin_theme_options(){
-  return array(
-  );
-}
-endif;
+global $_THEME_OPTIONS;
+$_THEME_OPTIONS = array(
+);
 
 ///////////////////////////////////////////
 // 設定取得関数の上書き（設定名がない項目のみ）
