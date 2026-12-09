@@ -11,6 +11,20 @@
 - 親テーマは Cocoon（`cocoon-master`）。子テーマは `wp-themes/themes/cocoon-child/` に置く
 - 親テーマ（`cocoon-master`）はリポジトリに含めない
 - 編集してよいのは `wp-themes/` と `docs/themes.md` のみ。モック関連ファイル・`docs/site-mock.md`・`CLAUDE.md` は編集しない
+- 子テーマは1つの `cocoon-child` で開発する（不都合が出たらパターンごとに分けることを検討する）
+- 最初に子テーマ化するパターンは top2
+
+### 動作環境
+
+| 項目 | バージョン・内容 |
+|---|---|
+| Cocoon（親テーマ） | 2.9.6.3（アップデートすることもある） |
+| WordPress | 7.1.5 |
+| PHP | 8.3.37 |
+| 動作確認 | 基本はローカル環境に子テーマをコピーして確認する |
+| 本番への反映 | 子テーマフォルダをそのまま FTP でアップロードする（一般配布しないため ZIP 化は不要） |
+
+- `.github/workflows/ftp-deploy.yml` はモックのプレビュー用で、子テーマ制作とは関係ない
 
 ## 2. パターンの呼び名
 
@@ -19,7 +33,7 @@
 | top1 | ルートの `index.html` |
 | top2 | `top2/`（Cocoon版の記事ページ `top2/tantei-note-sample.html` を含む） |
 | top3 | `top3/`（削除予定。子テーマ化の対象外） |
-| 記事ページの共通サンプル | ルートの `tantei-note-sample.html`（依頼では「article-sample.html」と呼ぶことがある。→ 要確認1） |
+| 記事ページの共通サンプル | ルートの `tantei-note-sample.html` |
 | 共通画像フォルダ | ルートの `images/` |
 
 ## 3. ブランチ運用
@@ -51,6 +65,7 @@
   - ルートの `images/` はモック担当の管理物。移動・変更しない
   - `topN/` が単体で完結せず `../images/` などを参照している場合は、参照先を洗い出し、必要なものを子テーマにコピーする（パターン固有の画像 `top2/images/` なども同様）
   - コピーが必要な画像の一覧は `docs/site-mock.md` 8章を参照
+- アイコン: Font Awesome は Cocoon 側で読み込むバージョンに合わせる。モック（6.5.2）のアイコン名がそのまま使えない場合は、Cocoon 側で使える名前に置き換える（`top2/cocoon-memo.md` 参照）
 
 ## 6. 「topNのモックから子テーマ作成」と依頼されたときの標準手順
 
@@ -62,6 +77,7 @@
 
 - ルートの `tantei-note-sample.html` は、投稿ページのテンプレート（`single.php` など）を作るときの元にする想定
 - パターン内に記事ページがある場合はそちらを優先する（top2 → `top2/tantei-note-sample.html`）
+- top2 の記事ページは、まず Cocoon 標準の投稿ページ（`single.php` は置かない）で作り、Cocoon設定・追加CSSで見た目を合わせる
 - 実際のテンプレート構成は、依頼ごとに確認する
 
 ## 8. モックに不足や矛盾がある場合
@@ -76,11 +92,4 @@
 
 ## 要確認（未決定事項）
 
-1. 記事サンプルのファイル名: 依頼では `article-sample.html` だが、リポジトリにあるのは `tantei-note-sample.html`（ルートと `top2/`）。呼び名の対応で良いか
-2. Cocoon のバージョン（親テーマのどのリリースを前提にするか）
-3. WordPress・PHP のバージョン、動作確認の環境（ローカル／ステージング）
-4. 子テーマの配置: 1つの `cocoon-child` を共有するか、パターンごとに分けるか（`theme/topN` ブランチが同じフォルダを編集すると衝突しうる）
-5. 最初に子テーマ化するパターン（top1 / top2）と、top2 の記事ページを `single.php` で作るか Cocoon 標準＋設定で作るか
-6. Font Awesome: Cocoon 側のバージョン（4系／5系）とモックの 6.5.2 の差の扱い
-7. 子テーマの配布・デプロイ方法（ZIP化、FTP等。既存の FTP デプロイ workflow との関係）
-8. 作業ブランチ名: Git の仕様上、`theme` ブランチがあると `theme/top1` のような `theme/` 配下のブランチは作れない。`theme-top1` などに変えるか
+1. 作業ブランチ名: Git の仕様上、`theme` ブランチがあると `theme/top2` のような `theme/` 配下のブランチは作れない。名前の付け方を決める
