@@ -24,6 +24,12 @@
 | 動作確認 | 基本はローカル環境（XAMPP）に子テーマをコピーして確認する |
 | 本番への反映 | 子テーマフォルダをそのまま FTP でアップロードする（一般配布しないため ZIP 化は不要） |
 
+### 子テーマの取り出し方（ローカル確認・本番反映の共通）
+
+1. GitHub でこの Fork を開き、ブランチを **`theme`** に切り替える（`main` には子テーマがない）
+2. 「Code」→「Download ZIP」でダウンロードする（リポジトリ全体が入っている）
+3. 展開し、中の `wp-themes/themes/cocoon-child/` だけを `wp-content/themes/` に置く（ローカルは XAMPP、本番は FTP でアップロード）
+
 - Cocoon をアップデートしたら、上の表のバージョンを更新し、子テーマの動作を確認し直す
 - `.github/workflows/ftp-deploy.yml` はモックのプレビュー用で、子テーマ制作とは関係ない。Sync fork で `main` が更新されると動いてしまうため、**この Fork では GitHub Actions を無効にしておく**（Settings → Actions → General → Actions permissions で「Disable actions」）
 
