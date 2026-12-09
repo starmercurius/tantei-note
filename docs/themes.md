@@ -75,6 +75,12 @@
   - `topN/` が単体で完結せず `../images/` などを参照している場合は、参照先を洗い出し、必要なものを子テーマにコピーする（パターン固有の画像 `top2/images/` なども同様）
   - コピーが必要な画像の一覧は `docs/site-mock.md` 8章を参照
 - アイコン: Font Awesome は Cocoon 側で読み込むバージョンに合わせる。モック（6.5.2）のアイコン名がそのまま使えない場合は、Cocoon 側で使える名前に置き換える（`top2/cocoon-memo.md` 参照）
+- Cocoon設定の値（スキン jitsuwa）
+  - Cocoon設定の値を変える場合は、子テーマ内のスキン `skins/jitsuwa/` の `functions.php` で固定する（`get_skin_theme_options()` が返す配列に書く）。ここに書いた項目は、Cocoon設定画面で「スキン制御」となり変更できなくなる
+  - 各値には、設定画面での場所と理由をコメントで書く
+  - キー（設定名）は、親テーマ `lib/page-settings/*-funcs.php` の `OP_*` 定数で確認する
+  - 設定名がない項目だけ、同じ `functions.php` で設定取得関数を上書きする（`!function_exists` で囲む。設定画面はロックされない）
+  - デプロイ後、Cocoon設定 → スキン で「jitsuwa」を一度選ぶ（スキンの選択はスキン自身では固定できない）
 
 ## 6. 「topNのモックから子テーマ作成」と依頼されたときの標準手順
 
