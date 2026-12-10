@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「帰宅が月に一度になった夫」5日間の調査で判明した単身赴任先でのもう一つの生活｜探偵実話（Cocoon版）</title>
+<meta name="description" content="結婚15年目、単身赴任中の夫が月に一度しか帰らなくなった40代女性からの浮気調査のご依頼。調査プラン・費用・5日間の調査記録・その後の協議離婚と慰謝料200万円の合意までを紹介します。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  /*
+   * WordPress + Cocoon（クラシックエディター）で再現することを前提にしたモックです。
+   * ブロックエディターは使わず、Cocoon設定／ショートコード（[new_list] [navi_list] [box_menu]）／
+   * クラシックエディターの「スタイル」（白抜きボックス・案内ボックス）／ウィジェット、
+   * テキストモードで貼るHTML＋追加CSS だけで作れる部品に限定しています。
+   * 実装手順・貼り付け用HTML・追加CSSは top2/cocoon-memo.md（トップ）と top2/cocoon-memo-article.md（記事）にまとめています。
+   */
+  :root {
+    /* Cocoon「サイトキーカラー」に設定する色 */
+    --key: #9c1c38;
+    --key-dark: #6f1427;
+    --key-soft: #fbf1f3;
+    /* サブカラー（ラベル・リンク） */
+    --sub: #2d78c0;
+    --sub-soft: #eef5fc;
+    /* 姉妹サイト「探偵の窓口」への導線ボタン */
+    --cta: #e4473c;
+    --cta-shadow: #a2302a;
+    --text: #333333;
+    --text-soft: #666666;
+    --bg: #f4f4f2;
+    --card: #ffffff;
+    --line: #e2e2e2;
+    --footer: #2c2a2e;
+    --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  /* スマホでの横スクロール防止：はみ出した要素があってもページ全体が横に動かないようにする
+     （overflow-x: hidden は position: sticky を壊すため body は clip を使用） */
+  html { overflow-x: hidden; }
+  body { overflow-x: clip; overflow-wrap: break-word; }
+  body {
+    margin: 0; font-family: var(--font); color: var(--text); background: var(--bg);
+    font-size: 16px; line-height: 1.8; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--sub); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  @media (max-width: 600px) { .wrap { padding: 0 16px; } }
+
+  /* ========== 通知エリア（Cocoon：通知エリア設定） ========== */
+  .notice-area {
+    display: block; background: var(--key); color: #fff; text-align: center; text-decoration: none;
+    font-size: 13.5px; padding: 8px 16px; line-height: 1.6;
+  }
+  .notice-area:hover { background: var(--key-dark); }
+  .notice-area i { margin-left: 6px; font-size: 12px; }
+
+  /* ========== ヘッダー（Cocoon：ヘッダーレイアウト「トップメニュー」） ========== */
+  .header { background: #fff; border-bottom: 1px solid var(--line); position: relative; z-index: 20; }
+  .header-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
+  .logo { text-decoration: none; color: var(--text); display: flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 40px; height: 40px; border-radius: 8px; background: var(--key); color: #fff;
+    display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+  }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.25; }
+  .logo-text .name { font-size: 24px; font-weight: 700; letter-spacing: .08em; color: var(--key); }
+  .logo-text .tagline { font-size: 11.5px; color: var(--text-soft); letter-spacing: .08em; }
+  .logo-img { display: block; height: 38px; width: auto; }
+  .navi { display: flex; align-items: stretch; }
+  .navi a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none;
+    color: var(--text); font-size: 14px; font-weight: 500; padding: 10px 14px; line-height: 1.4; border-radius: 6px;
+  }
+  .navi a small { font-size: 10px; color: #999; letter-spacing: .08em; font-weight: 400; margin-top: 2px; } /* メニューの「説明」欄 */
+  .navi a:hover { background: var(--key-soft); color: var(--key); }
+  .menu-btn { display: none; }
+  @media (max-width: 1023px) {
+    .navi { display: none; }
+    .header-in { justify-content: center; min-height: 60px; position: relative; }
+    .logo-mark { width: 32px; height: 32px; font-size: 15px; }
+    .logo-text .name { font-size: 20px; }
+    .logo-text .tagline { font-size: 10.5px; }
+    .logo-img { height: 30px; }
+    .menu-btn {
+      display: grid; place-items: center; position: absolute; left: 4px; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border: none; background: none; color: var(--text); font-size: 20px;
+    }
+  }
+
+  /* ========== アピールエリア（Cocoon：アピールエリア設定） ========== */
+  .appeal {
+    position: relative; color: #fff; text-align: center;
+    background: url("../images/case-012.jpg") center 40% / cover no-repeat, #2b2230;
+  }
+  .appeal::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,12,22,.55), rgba(40,12,22,.72)); }
+  .appeal-in { position: relative; padding: 76px 20px 84px; }
+  .appeal-content { max-width: 720px; margin: 0 auto; }
+  .appeal-eyebrow { font-size: 12.5px; letter-spacing: .3em; margin: 0 0 14px; opacity: .85; }
+  .appeal-title { font-size: 38px; font-weight: 700; line-height: 1.5; margin: 0 0 18px; letter-spacing: .05em; }
+  .appeal-title span { background: linear-gradient(transparent 62%, rgba(228,71,60,.75) 62%); padding: 0 .1em; }
+  .appeal-message { font-size: 15px; margin: 0 auto 30px; max-width: 34em; opacity: .95; }
+  .appeal-button {
+    display: inline-block; background: #fff; color: var(--key); text-decoration: none; font-weight: 700;
+    padding: 14px 40px; border-radius: 40px; font-size: 15px; box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: transform .2s;
+  }
+  .appeal-button:hover { transform: translateY(-2px); }
+  .appeal-note { position: absolute; right: 10px; bottom: 8px; font-size: 10.5px; opacity: .7; }
+  @media (max-width: 600px) {
+    .appeal-in { padding: 52px 16px 60px; }
+    .appeal-title { font-size: clamp(22px, 6.6vw, 28px); }
+    .appeal-message { font-size: 14px; }
+  }
+
+  /* ========== おすすめカード（Cocoon：おすすめカード設定「タイトル重ね」） ========== */
+  .recommended { padding: 28px 0 0; }
+  .rec-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .rec-card {
+    position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden;
+    text-decoration: none; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  }
+  .rec-card .img { position: absolute; inset: 0; transition: transform .4s; }
+  .rec-card:hover .img { transform: scale(1.06); }
+  .rec-card .label {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; font-weight: 700; font-size: 14.5px; line-height: 1.4;
+    background: linear-gradient(transparent, rgba(0,0,0,.65));
+  }
+  .rec-card .label small { display: block; font-size: 11px; font-weight: 400; opacity: .9; }
+  @media (max-width: 834px) { .rec-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+
+  /* ---------- アイキャッチ画像のダミー（実装時は画像に置き換え） ---------- */
+  .ph-office  { background: radial-gradient(circle at 70% 30%, #f3c97a 0 6%, transparent 22%), linear-gradient(160deg, #3b4a70 0%, #222b45 60%, #151b2e 100%); }
+  .ph-station { background: radial-gradient(circle at 20% 70%, #ffe3a8 0 4%, transparent 18%), radial-gradient(circle at 80% 60%, #a8c6ff 0 3%, transparent 16%), linear-gradient(180deg, #4b5a80 0%, #252c45 100%); }
+  .ph-phone   { background: radial-gradient(ellipse at 50% 60%, #9fc0ee 0 8%, transparent 30%), linear-gradient(200deg, #2c3552, #141a2c); }
+  .ph-window  { background: linear-gradient(90deg, transparent 49%, rgba(255,255,255,.2) 49% 51%, transparent 51%), linear-gradient(180deg, #d2c3a6 0%, #7b7880 60%, #46454f 100%); }
+  .ph-ring    { background: radial-gradient(circle at 50% 50%, transparent 0 12%, #e2c98f 12% 15%, transparent 15%), linear-gradient(140deg, #efe6d8 0%, #c2b49d 100%); }
+  .ph-gym     { background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, transparent 2px 40px), linear-gradient(170deg, #6a5560 0%, #352d38 100%); }
+  .ph-house   { background: radial-gradient(circle at 30% 40%, #ffd99a 0 5%, transparent 15%), radial-gradient(circle at 62% 42%, #ffd99a 0 5%, transparent 15%), linear-gradient(180deg, #384064 0%, #1b2034 100%); }
+  .ph-letter  { background: linear-gradient(10deg, #f2ebdd 0 45%, transparent 45%), linear-gradient(170deg, #957f69 0%, #554a40 100%); }
+  .ph-tea     { background: radial-gradient(circle at 45% 55%, #c58b5b 0 9%, #f2e9db 9% 13%, transparent 13%), linear-gradient(150deg, #ece3d4, #ae9d88); }
+  .ph-search  { background: radial-gradient(circle at 40% 45%, transparent 0 14%, rgba(255,255,255,.75) 14% 17%, transparent 17%), linear-gradient(45deg, transparent 58%, rgba(255,255,255,.75) 58% 61%, transparent 61%), linear-gradient(150deg, #4f7aa6, #23405f); }
+  .ph-012     { background: url("../images/case-012.jpg") center / cover no-repeat; }
+  .ph-sample02 { background: url("images/sample-02.jpg") center / cover no-repeat; } /* サンプル記事02の画像 */
+
+  /* ========== コンテンツ（Cocoon：2カラム・右サイドバー） ========== */
+  .content { padding: 28px 0 64px; }
+  .content-in { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+  @media (max-width: 1023px) { .content-in { grid-template-columns: minmax(0, 1fr); } }
+  .main { background: var(--card); border-radius: 8px; padding: 36px 32px 44px; min-width: 0; }
+  @media (max-width: 600px) { .main { padding: 24px 16px 32px; border-radius: 0; margin: 0 -16px; } }
+
+  /* 見出し（追加CSSで装飾） */
+  .main h2 {
+    font-size: 21px; line-height: 1.5; margin: 56px 0 22px; padding: 12px 16px 12px 18px;
+    background: var(--key-soft); border-left: 6px solid var(--key); border-radius: 0 6px 6px 0; color: var(--text);
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  }
+  .main h2:first-child { margin-top: 0; }
+  .main h2 small { font-size: 11px; color: var(--key); letter-spacing: .18em; font-weight: 500; }
+  .main h3 {
+    font-size: 17px; margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--line); position: relative;
+  }
+  .main h3::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 64px; height: 2px; background: var(--key); }
+  .lead { color: var(--text-soft); font-size: 14.5px; margin: -6px 0 22px; }
+  @media (max-width: 600px) { .main h2 { font-size: 18.5px; } }
+
+  /* ---------- 新着記事一覧（Cocoon：[new_list] 縦型カード2列） ---------- */
+  .entry-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 20px; }
+  @media (max-width: 520px) { .entry-cards { grid-template-columns: 1fr; } }
+  .entry-card { text-decoration: none; color: var(--text); display: flex; flex-direction: column; }
+  .entry-card .thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; }
+  .entry-card .thumb .img { position: absolute; inset: 0; transition: transform .4s; }
+  .entry-card:hover .thumb .img { transform: scale(1.05); }
+  .entry-card:hover .title { color: var(--key); }
+  .cat-label { /* Cocoon標準：アイキャッチ左上のカテゴリーラベル */
+    position: absolute; top: 8px; left: 8px; z-index: 2; background: var(--key); color: #fff;
+    font-size: 11px; padding: 2px 8px; border-radius: 3px; line-height: 1.6;
+  }
+  .img-note { position: absolute; right: 6px; bottom: 6px; z-index: 2; font-size: 10px; color: rgba(255,255,255,.9); background: rgba(0,0,0,.35); padding: 0 6px; border-radius: 2px; }
+  .entry-card .title { font-size: 15.5px; font-weight: 700; line-height: 1.6; margin: 12px 0 8px; transition: color .2s; }
+  .entry-card .snippet { font-size: 12.5px; color: var(--text-soft); line-height: 1.7; margin: 0; }
+  .entry-card .snippet b { color: var(--key); font-weight: 700; }
+  .entry-card .meta { margin-top: 8px; font-size: 11.5px; color: #999; }
+  .entry-card .meta i { margin-right: 4px; }
+  .center-btn { text-align: center; margin-top: 30px; }
+  .btn-key {
+    display: inline-block; background: var(--key); color: #fff; text-decoration: none; font-weight: 700;
+    font-size: 14.5px; padding: 12px 44px; border-radius: 40px; transition: background .2s;
+  }
+  .btn-key:hover { background: var(--key-dark); }
+
+  /* ---------- ナビカード（Cocoon：[navi_list] 大きなサムネイル） ---------- */
+  .navi-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 520px) { .navi-cards { grid-template-columns: 1fr; } }
+  .navi-card { position: relative; display: block; border-radius: 8px; overflow: hidden; text-decoration: none; color: #fff; aspect-ratio: 16 / 10; }
+  .navi-card .img { position: absolute; inset: 0; transition: transform .4s; }
+  .navi-card:hover .img { transform: scale(1.05); }
+  .navi-card .body { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(transparent, rgba(0,0,0,.78)); }
+  .navi-card .ribbon { position: absolute; top: 10px; left: 10px; z-index: 2; background: var(--cta); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 3px; letter-spacing: .08em; }
+  .navi-card .t { font-size: 15.5px; font-weight: 700; line-height: 1.55; display: block; }
+  .navi-card .d { font-size: 12px; opacity: .9; display: block; margin-top: 4px; }
+
+  /* ---------- ボックスメニュー（Cocoon：[box_menu]） ---------- */
+  .box-menus { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 760px) { .box-menus { grid-template-columns: repeat(2, 1fr); } }
+  .box-menu {
+    display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px; padding: 20px 10px 16px; transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .box-menu:hover { border-color: var(--key); box-shadow: 0 4px 12px rgba(156,28,56,.12); transform: translateY(-2px); }
+  .box-menu .icon { width: 52px; height: 52px; border-radius: 50%; background: var(--key-soft); color: var(--key); display: grid; place-items: center; font-size: 21px; margin-bottom: 10px; }
+  .box-menu .t { font-weight: 700; font-size: 14.5px; line-height: 1.5; }
+  .box-menu .d { font-size: 11.5px; color: var(--text-soft); line-height: 1.6; margin-top: 4px; }
+
+  /* ---------- このサイトについて：白抜きボックス（スタイル）＋チェックリスト（追加CSS） ---------- */
+  .about-text p { font-size: 15px; margin: 0 0 1em; }
+  .blank-box { position: relative; border: 2px solid var(--key); border-radius: 8px; padding: 26px 20px 14px; margin: 34px 0 0; }
+  .policy-box::before { content: "掲載ポリシー"; position: absolute; top: -14px; left: 16px; background: var(--key); color: #fff; font-size: 13px; font-weight: 700; padding: 2px 14px; border-radius: 4px; }
+  .check-list { list-style: none; margin: 0; padding: 0; }
+  .check-list li { position: relative; padding: 6px 0 6px 28px; font-size: 14.5px; line-height: 1.7; }
+  .check-list li::before {
+    content: "✓"; position: absolute; left: 4px; top: 6px; color: var(--key); font-weight: 700;
+  }
+
+  /* ---------- 探偵の窓口への導線（テキストモードで貼るHTML＋追加CSS） ---------- */
+  .sister-cta { margin-top: 36px; border-radius: 10px; background: #fff7f5; border: 1px solid #f3cfc9; padding: 28px 28px 30px; text-align: center; }
+  .sister-cta .head { font-size: 19px; font-weight: 700; margin: 0 0 8px; color: var(--text); }
+  .sister-cta p { font-size: 14.5px; margin: 0 auto 6px; max-width: 34em; }
+  .sister-cta .disclose { font-size: 12px; color: var(--text-soft); }
+  .micro-copy { font-size: 13px; font-weight: 700; color: var(--cta); margin: 18px 0 8px; }
+  .btn-cta {
+    display: inline-block; width: min(100%, 420px); background: var(--cta); color: #fff; text-decoration: none; font-weight: 700;
+    font-size: 16px; padding: 15px 20px; border-radius: 8px; box-shadow: 0 5px 0 var(--cta-shadow); transition: transform .15s, box-shadow .15s;
+  }
+  .btn-cta:hover { transform: translateY(3px); box-shadow: 0 2px 0 var(--cta-shadow); }
+  @media (max-width: 600px) { .sister-cta { padding: 22px 16px 26px; } }
+
+  /* ---------- FAQ（テキストモードで貼る details 要素＋追加CSS） ---------- */
+  .faq details { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; background: #fff; }
+  .faq summary {
+    list-style: none; cursor: pointer; position: relative; padding: 15px 46px 15px 56px; font-weight: 700; font-size: 15px; line-height: 1.6;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before, .faq details p::before {
+    position: absolute; left: 16px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 13px; font-weight: 700; color: #fff; line-height: 1;
+  }
+  .faq summary::before { content: "Q"; top: 13px; background: var(--key); }
+  .faq summary::after { content: "+"; position: absolute; right: 18px; top: 11px; font-size: 22px; font-weight: 400; color: #999; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { position: relative; margin: 0 16px; padding: 14px 4px 16px 40px; border-top: 1px dashed var(--line); font-size: 14.5px; color: var(--text-soft); }
+  .faq details p::before { content: "A"; left: 0; top: 13px; background: var(--sub); }
+
+  /* ========== サイドバー（Cocoon：ウィジェット） ========== */
+  .sidebar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
+  .sidebar > * { min-width: 0; } /* iOS Safari でウィジェットが画面幅を超えて広がるのを防ぐ */
+  .widget { background: var(--card); border-radius: 8px; padding: 20px 18px; }
+  .widget-title { font-size: 15px; font-weight: 700; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--key); display: flex; align-items: center; gap: 8px; }
+  .widget-title i { color: var(--key); font-size: 14px; }
+  .search-box { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .search-box input { flex: 1; min-width: 0; border: none; padding: 10px 12px; font: inherit; font-size: 14px; outline: none; }
+  .search-box button { border: none; background: var(--key); color: #fff; width: 44px; cursor: pointer; }
+  .profile { text-align: center; }
+  .profile .avatar { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 10px; background: var(--key-soft); color: var(--key); display: grid; place-items: center; font-size: 34px; }
+  .profile .name { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .profile p { font-size: 13px; text-align: left; margin: 0 0 12px; color: var(--text-soft); line-height: 1.75; }
+  .profile a { font-size: 13px; font-weight: 700; color: var(--key); text-decoration: none; }
+  .rank-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .rank-list a { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; text-decoration: none; color: var(--text); align-items: start; }
+  .rank-list .thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; }
+  .rank-list .thumb .img { position: absolute; inset: 0; }
+  .rank-list .no { position: absolute; top: 0; left: 0; z-index: 2; width: 22px; height: 22px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: #888; }
+  .rank-list li:nth-child(1) .no { background: var(--key); }
+  .rank-list li:nth-child(2) .no { background: #b04a5e; }
+  .rank-list li:nth-child(3) .no { background: #c47a87; }
+  .rank-list .t { font-size: 13px; line-height: 1.55; font-weight: 500; }
+  .rank-list a:hover .t { color: var(--key); }
+  .cat-list { list-style: none; margin: 0; padding: 0; }
+  .cat-list li a { display: flex; justify-content: space-between; align-items: center; padding: 9px 4px; border-bottom: 1px dashed var(--line); text-decoration: none; color: var(--text); font-size: 14px; }
+  .cat-list li a::before { content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 10px; color: var(--key); margin-right: 8px; }
+  .cat-list li a span:first-child { flex: 1; }
+  .cat-list li a span:only-child { line-height: 1.6; }
+  .widget-more { display: block; text-align: right; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--key); text-decoration: none; }
+  .widget-more i { margin-left: 6px; }
+  .widget-more:hover { text-decoration: underline; }
+  .cat-list li a .cnt { font-size: 12px; color: #999; }
+  .cat-list li a:hover { color: var(--key); }
+  .sister-banner { /* 実装時はバナー画像1枚に置き換え */
+    display: block; text-decoration: none; color: #fff; border-radius: 8px; overflow: hidden; text-align: center;
+    background: linear-gradient(150deg, #e4473c 0%, #b8263a 100%); padding: 22px 16px 20px;
+  }
+  .sister-banner .s { font-size: 12px; opacity: .95; }
+  .sister-banner .m { font-size: 22px; font-weight: 700; letter-spacing: .1em; margin: 4px 0 6px; }
+  .sister-banner .m i { font-size: 18px; margin-right: 6px; }
+  .sister-banner .chips { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .sister-banner .chips span { background: #fff; color: var(--cta); font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 20px; }
+  .sister-banner .go { display: inline-block; background: #fff; color: var(--key); font-weight: 700; font-size: 13px; padding: 7px 20px; border-radius: 30px; }
+  .widget-sticky { position: sticky; top: 16px; } /* Cocoon：サイドバー最後のウィジェットを追従 */
+  @media (max-width: 1023px) { .widget-sticky { position: static; } }
+
+  /* ========== フッター（Cocoon：フッターウィジェット3列＋フッターメニュー） ========== */
+  .footer { background: var(--footer); color: #c8c4c9; font-size: 13.5px; padding: 48px 0 24px; border-top: 4px solid var(--key); }
+  .footer-widgets { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; }
+  @media (max-width: 760px) { .footer-widgets { grid-template-columns: 1fr 1fr; } .footer-widgets > div:first-child { grid-column: 1 / -1; } }
+  .footer .f-logo { color: #fff; font-size: 20px; font-weight: 700; letter-spacing: .08em; margin-bottom: 6px; }
+  .footer h4 { color: #fff; font-size: 14px; margin: 0 0 10px; }
+  .footer ul { list-style: none; padding: 0; margin: 0; line-height: 2.1; }
+  .footer a { color: #c8c4c9; text-decoration: none; }
+  .footer a:hover { color: #fff; }
+  .copy { text-align: center; font-size: 11.5px; line-height: 1.9; margin-top: 36px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); color: #9a969c; }
+
+  /* ========== トップへ戻る／モバイルフッターメニュー（Cocoon標準） ========== */
+  .go-top { position: fixed; right: 18px; bottom: 18px; width: 46px; height: 46px; border-radius: 6px; background: var(--key); color: #fff; display: grid; place-items: center; text-decoration: none; opacity: .9; z-index: 30; }
+  .mobile-menu { display: none; }
+  @media (max-width: 1023px) {
+    .go-top { display: none; }
+    body { padding-bottom: 56px; }
+    .mobile-menu {
+      display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: #fff; border-top: 1px solid var(--line); height: 56px;
+    }
+    .mobile-menu a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #555; font-size: 10px; }
+    .mobile-menu a i { font-size: 17px; color: var(--key); }
+  }
+
+  /* ========== Cocoon対応ラベル（確認用。実装時は不要） ========== */
+  .cocoon-toggle {
+    position: fixed; left: 16px; bottom: 18px; z-index: 40; border: none; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700;
+    background: #1f1f24; color: #fff; padding: 9px 14px; border-radius: 30px; box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  }
+  .cocoon-toggle i { margin-right: 6px; }
+  body.show-cocoon .cocoon-toggle { background: #12866b; }
+  @media (max-width: 1023px) { .cocoon-toggle { bottom: 68px; left: 10px; } }
+  [data-cocoon] { position: relative; }
+  body.show-cocoon [data-cocoon] { outline: 2px dashed rgba(18,134,107,.85); outline-offset: 3px; }
+  body.show-cocoon [data-cocoon]::after {
+    content: attr(data-cocoon); position: absolute; top: 4px; right: 4px; z-index: 25; max-width: calc(100% - 8px);
+    background: #12866b; color: #fff; font-size: 11px; font-weight: 700; line-height: 1.5; padding: 3px 8px; border-radius: 4px;
+    font-family: var(--font); letter-spacing: 0; text-align: left; pointer-events: none;
+  }
+  /* ==========================================================
+   * ここから記事ページ用（投稿：クラシックエディター）
+   * ========================================================== */
+  .content.single { padding-top: 20px; }
+  .breadcrumb { font-size: 12px; color: #888; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: center; }
+  .breadcrumb a { color: #888; text-decoration: none; }
+  .breadcrumb a:hover { color: var(--key); }
+  .breadcrumb i { font-size: 10px; color: #bbb; }
+  .breadcrumb .fa-house { font-size: 11px; color: var(--key); margin-right: 2px; }
+
+  /* タイトル周り（Cocoon標準：カテゴリー → タイトル → 日付 → アイキャッチ） */
+  .entry-cats { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .entry-cats a { background: var(--key); color: #fff; font-size: 11.5px; text-decoration: none; padding: 2px 10px; border-radius: 3px; }
+  .entry-title { font-size: 26px; line-height: 1.55; margin: 0 0 12px; letter-spacing: .02em; }
+  @media (max-width: 600px) { .entry-title { font-size: 21px; } }
+  .entry-date { display: flex; gap: 14px; font-size: 12.5px; color: #888; margin-bottom: 18px; flex-wrap: wrap; }
+  .entry-date i { margin-right: 4px; }
+  .eyecatch { position: relative; margin: 0 0 6px; border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 9; background: url("../images/case-012.jpg") center / cover no-repeat; }
+  .eyecatch-caption { font-size: 11.5px; color: #999; text-align: right; margin: 0 0 24px; }
+
+  /* 本文 */
+  .entry-content { font-size: 16px; line-height: 1.9; }
+  .entry-content p { margin: 0 0 1.3em; }
+  .entry-content ul, .entry-content ol { padding-left: 1.4em; margin: 0 0 1.4em; }
+  .entry-content li { margin-bottom: .3em; }
+  .entry-content .note { font-size: 12.5px; color: var(--text-soft); line-height: 1.8; }
+  /* Cocoon：マーカー（スタイル＞マーカー） */
+  .marker-under-red { background: linear-gradient(transparent 60%, #f8d3db 60%); font-weight: 700; }
+
+  /* Cocoon：補足情報（メモ）ボックス */
+  .memo-box { display: grid; grid-template-columns: 26px 1fr; gap: 10px; background: #f6f6f4; border-radius: 6px; padding: 14px 16px; font-size: 13px; color: var(--text-soft); line-height: 1.8; margin: 0 0 24px; }
+  .memo-box::before { content: "\f249"; font-family: "Font Awesome 6 Free"; font-weight: 400; font-size: 18px; color: #999; line-height: 1.4; }
+  .memo-box p { margin: 0; }
+
+  /* 事例の概要（テーブル＋追加CSS） */
+  .case-summary { position: relative; border: 2px solid var(--key); border-radius: 8px; padding: 26px 18px 16px; margin: 0 0 32px; }
+  .case-summary::before { content: "この事例の概要"; position: absolute; top: -14px; left: 16px; background: var(--key); color: #fff; font-size: 13px; font-weight: 700; padding: 2px 14px; border-radius: 4px; }
+  .case-summary table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .case-summary th, .case-summary td { padding: 9px 10px; border-bottom: 1px dashed var(--line); text-align: left; vertical-align: top; }
+  .case-summary tr:last-child th, .case-summary tr:last-child td { border-bottom: none; }
+  .case-summary th { width: 7.5em; color: var(--key); font-weight: 700; white-space: nowrap; }
+  @media (max-width: 600px) {
+    .case-summary { padding: 24px 12px 10px; }
+    .case-summary th, .case-summary td { display: block; width: auto; border: none; padding: 0 4px; }
+    .case-summary th { padding-top: 10px; font-size: 12.5px; }
+    .case-summary td { padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+  }
+
+  /* Cocoon：目次（自動挿入） */
+  .toc { border: 1px solid var(--line); border-radius: 8px; background: #fafafa; padding: 18px 24px 16px; margin: 0 0 40px; font-size: 14.5px; }
+  .toc-title { display: block; text-align: center; font-weight: 700; cursor: pointer; }
+  .toc-title::after { content: "[表示]"; font-weight: 400; font-size: 12px; margin-left: 6px; color: var(--sub); }
+  .toc-title:hover::after { color: var(--key); }
+  .toc-checkbox { display: none; } /* Cocoon：目次の開閉（デフォルトは閉じる） */
+  .toc-content { display: none; margin-top: 8px; }
+  .toc-checkbox:checked ~ .toc-content { display: block; }
+  .toc-checkbox:checked ~ .toc-title::after { content: "[非表示]"; }
+  .toc ol { margin: 0; padding-left: 1.5em; }
+  .toc li { margin: 4px 0; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--key); text-decoration: underline; }
+
+  /* 見出し（トップと共通の追加CSS） */
+  .entry-content h2 {
+    font-size: 21px; line-height: 1.5; margin: 56px 0 22px; padding: 12px 16px 12px 18px;
+    background: var(--key-soft); border-left: 6px solid var(--key); border-radius: 0 6px 6px 0;
+  }
+  .entry-content h3 { font-size: 17.5px; margin: 36px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--line); position: relative; line-height: 1.5; }
+  .entry-content h3::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 64px; height: 2px; background: var(--key); }
+  @media (max-width: 600px) { .entry-content h2 { font-size: 18.5px; } }
+
+  /* 依頼者・調査対象（2カラムのボックス：追加CSS） */
+  .person-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 24px; }
+  @media (max-width: 600px) { .person-boxes { grid-template-columns: 1fr; } }
+  .person-boxes > div { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px 6px; }
+  .person-boxes .who { font-weight: 700; font-size: 15px; margin: 0 0 6px; color: var(--key); }
+  .person-boxes ul { font-size: 14px; margin: 0 0 8px; }
+
+  /* チェックリスト（トップと共通の追加CSS） */
+  .entry-content .check-list { list-style: none; padding: 0; }
+  .entry-content .check-list li { position: relative; padding: 8px 4px 8px 30px; margin: 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+  .entry-content .check-list li::before { content: "✓"; position: absolute; left: 6px; top: 8px; color: var(--key); font-weight: 700; }
+
+  /* Cocoon：吹き出し */
+  .speech-wrap { display: flex; gap: 16px; margin: 26px 0; align-items: flex-start; }
+  .speech-wrap.sbp-r { flex-direction: row-reverse; }
+  .speech-person { width: 72px; flex-shrink: 0; text-align: center; }
+  .speech-icon { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 4px; display: grid; place-items: center; font-size: 26px; border: 1px solid var(--line); }
+  .speech-icon.client { background: #fdf2f4; color: #c76a7d; }
+  .speech-icon.detective { background: #eef3f9; color: #4a6c94; }
+  .speech-name { font-size: 11px; color: #777; line-height: 1.4; }
+  .speech-balloon { position: relative; flex: 1; min-width: 0; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 14px 18px; font-size: 15px; }
+  .speech-balloon p { margin: 0 0 .6em; }
+  .speech-balloon p:last-child { margin: 0; }
+  .speech-balloon::before, .speech-balloon::after { content: ""; position: absolute; top: 22px; border-style: solid; }
+  .sbp-l .speech-balloon::before { left: -11px; border-width: 8px 11px 8px 0; border-color: transparent #ddd transparent transparent; }
+  .sbp-l .speech-balloon::after { left: -9px; border-width: 8px 11px 8px 0; border-color: transparent #fff transparent transparent; }
+  .sbp-r .speech-balloon { background: #f3f7fb; border-color: #cfdcea; }
+  .sbp-r .speech-balloon::before { right: -11px; border-width: 8px 0 8px 11px; border-color: transparent transparent transparent #cfdcea; }
+  .sbp-r .speech-balloon::after { right: -9px; border-width: 8px 0 8px 11px; border-color: transparent transparent transparent #f3f7fb; }
+  @media (max-width: 600px) { .speech-wrap { gap: 12px; } .speech-person { width: 56px; } .speech-icon { width: 52px; height: 52px; font-size: 21px; } }
+
+  /* Cocoon：タブボックス（ポイント） */
+  .blank-box.bb-tab { position: relative; border: 2px solid var(--sub); border-radius: 0 8px 8px 8px; padding: 18px 20px 10px; margin: 52px 0 26px; }
+  .blank-box.bb-tab::before {
+    position: absolute; top: -30px; left: -2px; height: 30px; padding: 0 14px; line-height: 30px;
+    background: var(--sub); color: #fff; font-size: 13px; font-weight: 700; border-radius: 6px 6px 0 0;
+  }
+  .blank-box.bb-point::before { content: "\f0eb  " attr(data-label); font-family: "Font Awesome 6 Free", var(--font); font-weight: 900; }
+  .blank-box.bb-tab ul { margin-bottom: 8px; }
+  .blank-box.bb-tab p { margin-bottom: 8px; }
+
+  /* テーブル（Cocoon標準テーブル＋合計行の追加CSS） */
+  .scrollable-table { overflow-x: auto; margin: 0 0 10px; }
+  .entry-content table.std { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 500px; }
+  .entry-content table.std th, .entry-content table.std td { border: 1px solid #ddd; padding: 9px 12px; text-align: left; vertical-align: top; line-height: 1.7; }
+  .entry-content table.std thead th { background: #f4f4f4; font-weight: 700; }
+  .entry-content table.std tbody tr:nth-child(even) td { background: #fafafa; }
+  .entry-content table.std td.num { text-align: right; white-space: nowrap; }
+  .entry-content table.std tr.total td { background: var(--key-soft); font-weight: 700; }
+  .entry-content table.std tr.total td.num { color: var(--key); font-size: 16px; }
+
+  /* 調査記録のタイムライン（追加CSS） */
+  .timeline { list-style: none; margin: 0 0 12px 8px !important; padding: 0 0 0 4px !important; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 7px 8px 7px 22px; margin: 0 !important; font-size: 14.5px; line-height: 1.75; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 15px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid #aaa; }
+  .timeline li.key { background: var(--key-soft); border-radius: 0 6px 6px 0; }
+  .timeline li.key::before { background: var(--key); border-color: var(--key); }
+  .timeline b { display: inline-block; min-width: 52px; color: var(--text); }
+  .timeline li.key b { color: var(--key); }
+
+  /* Cocoon：付箋風ボックス（この日の成果） */
+  .sticky { border-left: 6px solid var(--key); background: #fafafa; padding: 12px 16px; font-size: 14px; margin: 0 0 30px; border-radius: 0 6px 6px 0; }
+  .sticky b { color: var(--key); }
+
+  /* 数字で見る調査結果（追加CSS） */
+  .stat-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 30px; }
+  @media (max-width: 600px) { .stat-boxes { grid-template-columns: 1fr; } }
+  .stat-boxes > div { border: 1px solid var(--line); border-top: 4px solid var(--key); border-radius: 6px; text-align: center; padding: 14px 10px 12px; font-size: 12.5px; color: var(--text-soft); line-height: 1.6; }
+  .stat-boxes b { display: block; font-size: 28px; color: var(--key); line-height: 1.3; }
+  .stat-boxes b small { font-size: 14px; }
+
+  /* その後の経過（番号付きステップ：追加CSS） */
+  .entry-content .step-list { counter-reset: s; list-style: none; padding: 0; }
+  .entry-content .step-list li { counter-increment: s; position: relative; padding: 0 0 22px 54px; margin: 0; font-size: 15px; }
+  .entry-content .step-list li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--key); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .entry-content .step-list li::after { content: ""; position: absolute; left: 17px; top: 40px; bottom: 4px; width: 2px; background: var(--line); }
+  .entry-content .step-list li:last-child::after { display: none; }
+  .entry-content .step-list strong { display: block; }
+  .entry-content .step-list .when { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--key); background: var(--key-soft); padding: 0 8px; border-radius: 3px; margin-bottom: 2px; }
+
+
+  /* 探偵の窓口への導線（トップと共通の追加CSS） */
+  .sister-cta .btn-cta { color: #fff; }
+  .entry-content .sister-cta p { margin: 0 0 6px; max-width: none; }
+  .entry-content .sister-cta .micro-copy { margin: 18px 0 8px; }
+
+  /* 記事下：カテゴリー・タグ／シェア／投稿者情報／ページ送り／関連記事（Cocoon標準） */
+  .entry-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 24px; }
+  .entry-tags a { font-size: 12.5px; text-decoration: none; color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 10px; }
+  .entry-tags a.cat { background: var(--key); border-color: var(--key); color: #fff; }
+  .share { margin: 0 0 32px; }
+  .share-title { text-align: center; font-size: 13px; color: #777; margin-bottom: 8px; }
+  .share-buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .share-buttons a { display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border: 1px solid currentColor; border-radius: 4px; text-decoration: none; font-size: 12.5px; font-weight: 700; background: #fff; }
+  .share-buttons a i { font-size: 15px; }
+  .share-buttons .x { color: #111; } .share-buttons .fb { color: #1877f2; } .share-buttons .hb { color: #00a4de; } .share-buttons .ln { color: #06c755; } .share-buttons .cp { color: #666; }
+  @media (max-width: 600px) { .share-buttons a span { display: none; } }
+  .author-box { display: grid; grid-template-columns: 76px 1fr; gap: 16px; border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin: 0 0 32px; }
+  .author-box .avatar { width: 76px; height: 76px; border-radius: 50%; background: var(--key-soft); color: var(--key); display: grid; place-items: center; font-size: 28px; }
+  .author-box .label { font-size: 11.5px; color: #999; }
+  .author-box .name { font-weight: 700; margin-bottom: 4px; }
+  .author-box p { font-size: 13px; color: var(--text-soft); margin: 0; line-height: 1.75; }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 40px; }
+  .pager a { display: grid; grid-template-columns: 80px 1fr; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 10px; text-decoration: none; color: var(--text); font-size: 13px; line-height: 1.55; }
+  .pager a.next { grid-template-columns: 1fr 80px; text-align: right; }
+  .pager a:hover { border-color: var(--key); }
+  .pager .thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; }
+  .pager .thumb .img { position: absolute; inset: 0; }
+  .pager small { display: block; color: #999; font-size: 11px; }
+  .pager a.next .thumb { order: 2; }
+  @media (max-width: 600px) { .pager { grid-template-columns: 1fr; } }
+  .related-title { font-size: 19px; margin: 0 0 18px; padding-bottom: 8px; border-bottom: 2px solid var(--key); }
+  .related-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 760px) { .related-cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .related-cards { grid-template-columns: 1fr; } }
+  .related-cards .entry-card .title { font-size: 14px; margin: 10px 0 4px; }
+
+  .side-sister { display: block; text-decoration: none; text-align: center; border-radius: 8px; padding: 18px 14px; color: #fff; background: linear-gradient(150deg, #e4473c 0%, #b8263a 100%); }
+  .side-sister .s { font-size: 12px; }
+  .side-sister .m { font-size: 20px; font-weight: 700; letter-spacing: .1em; margin: 2px 0 10px; }
+  .side-sister .go { display: inline-block; background: #fff; color: var(--key); font-weight: 700; font-size: 12.5px; padding: 6px 18px; border-radius: 30px; }
+
+  /* アイキャッチ：サンプル記事02の画像（top2/images/sample-02.jpg） */
+  .eyecatch.im-sample02 { background: url("images/sample-02.jpg") center / cover no-repeat; }
+</style>
+</head>
+<body>
+
+<!-- ==================== 通知エリア ==================== -->
+<a class="notice-area" href="https://tantei-mado.jp/" data-cocoon="通知エリア（設定のみ）">探偵選びに迷ったら、姉妹サイト「探偵の窓口」で探偵社の紹介を受けられます<i class="fa-solid fa-chevron-right"></i></a>
+
+<!-- ==================== ヘッダー ==================== -->
+<header class="header" data-cocoon="ヘッダー：トップメニュー型（設定のみ）">
+  <div class="wrap header-in">
+    <button class="menu-btn" aria-label="メニュー"><i class="fa-solid fa-bars"></i></button>
+    <a href="./" class="logo">
+      <img src="images/logo.png" alt="探偵実話" class="logo-img" width="182" height="38">
+    </a>
+    <nav class="navi">
+      <a href="./">ホーム<small>HOME</small></a>
+      <a href="tantei-note-sample.html">浮気・不倫調査<small>AFFAIR</small></a>
+      <a href="tantei-note-sample.html">素行調査<small>BEHAVIOR</small></a>
+      <a href="tantei-note-sample.html">結婚前調査<small>PREMARITAL</small></a>
+      <a href="tantei-note-sample.html">人探し<small>SEARCH</small></a>
+      <a href="./#about">このサイトについて<small>ABOUT</small></a>
+    </nav>
+  </div>
+</header>
+
+
+<!-- ==================== コンテンツ ==================== -->
+<div class="content single">
+  <div class="wrap content-in">
+
+    <!-- ===== メインカラム（投稿ページ） ===== -->
+    <main class="main" data-cocoon="投稿ページ（クラシックエディター）">
+      <article>
+        <nav class="breadcrumb" data-cocoon="パンくずリスト（設定のみ）">
+          <a href="./"><i class="fa-solid fa-house"></i>ホーム</a><i class="fa-solid fa-chevron-right"></i>
+          <a href="./#new">浮気・不倫調査</a><i class="fa-solid fa-chevron-right"></i>
+          <span>「帰宅が月に一度になった夫」――5日間の調査で…</span>
+        </nav>
+
+        <header data-cocoon="タイトル・日付・アイキャッチ（設定のみ）">
+          <div class="entry-cats"><a href="./#new">浮気・不倫調査</a></div>
+          <h1 class="entry-title">「帰宅が月に一度になった夫」――5日間の調査で判明した、単身赴任先でのもう一つの生活</h1>
+          <div class="entry-date">
+            <span><i class="fa-regular fa-clock"></i>2026.11.14</span>
+            <span><i class="fa-solid fa-rotate"></i>2026.12.10</span>
+          </div>
+          <div class="eyecatch im-sample02"></div>
+          <p class="eyecatch-caption">※画像はイメージです</p>
+        </header>
+
+        <div class="entry-content">
+          <!-- ▼ ここから本文（クラシックエディターで入力する範囲） -->
+          <p>結婚15年目。2年前から地方都市へ単身赴任している夫が、いつしか月に一度しか自宅に帰ってこなくなりました。「離れて暮らしている間、夫がどんな生活をしているのか、私には何もわからないんです」。そうおっしゃってご相談に来られた40代女性のご依頼を、相談から離婚成立まで記録しました。</p>
+
+          <div class="memo-box" data-cocoon="スタイル「補足情報（メモ）」">
+            <p>本記事は、浮気・不倫調査の想定事例をもとに、探偵実話編集部がサンプル記事として構成したものです。登場する人物、発言、調査記録などは架空のものです。</p>
+          </div>
+
+          <div class="case-summary" data-cocoon="表＋追加CSS（記事テンプレート）">
+            <table>
+              <tr><th>ご依頼者</th><td>42歳・女性（パート勤務）／関東地方在住</td></tr>
+              <tr><th>調査対象</th><td>夫（45歳・会社員／地方都市へ単身赴任中）</td></tr>
+              <tr><th>調査内容</th><td>浮気調査（単身赴任先での行動調査・不貞の証拠収集）</td></tr>
+              <tr><th>調査期間</th><td>5日間</td></tr>
+              <tr><th>調査費用</th><td>495,000円（税込）</td></tr>
+              <tr><th>調査結果</th><td>同一女性との複数回の宿泊を確認／不貞を裏付ける証拠を取得</td></tr>
+            </table>
+          </div>
+
+          <div class="toc" data-cocoon="目次（自動挿入・設定のみ）">
+            <input type="checkbox" class="toc-checkbox" id="toc-checkbox-1">
+            <label class="toc-title" for="toc-checkbox-1">目次</label>
+            <div class="toc-content">
+            <ol>
+              <li><a href="#consult">ご相談内容 ― 依頼者の状況</a></li>
+              <li><a href="#proposal">ご提案した調査プランと費用</a></li>
+              <li><a href="#investigation">実際の調査記録</a></li>
+              <li><a href="#result">調査結果</a></li>
+              <li><a href="#after">その後 ― 依頼者が選んだ道</a></li>
+              <li><a href="#comment">担当調査員のコメント</a></li>
+            </ol>
+            </div>
+          </div>
+
+          <!-- ========== 1 ========== -->
+          <h2 id="consult">ご相談内容 ― 依頼者の状況</h2>
+          <div class="person-boxes" data-cocoon="HTML＋追加CSS（記事テンプレート）">
+            <div>
+              <p class="who">ご依頼者　Aさん（42歳）</p>
+              <ul>
+                <li>パート勤務（週4日・販売職）</li>
+                <li>結婚15年目、子ども2人（中学2年・小学5年）</li>
+                <li>夫の単身赴任後は子どもたちと3人で生活</li>
+              </ul>
+            </div>
+            <div>
+              <p class="who">調査対象　夫・Bさん（45歳）</p>
+              <ul>
+                <li>メーカー勤務（営業部門・管理職）</li>
+                <li>2年前から地方都市の営業所へ単身赴任</li>
+                <li>赴任先では会社が借り上げたマンションに居住</li>
+              </ul>
+            </div>
+          </div>
+
+          <p>Aさんから最初にご相談をいただいたのは、平日の午後でした。パートの勤務を終え、子どもたちが学校から帰ってくるまでの時間にお電話をくださったそうです。</p>
+          <p>「主人が単身赴任をしているんですが、最近、ほとんど帰ってこなくなってしまって。向こうで何をしているのか、調べていただくことはできるんでしょうか」</p>
+          <p>夫・Bさんが単身赴任を始めたのは2年前の春。自宅から赴任先までは、新幹線と在来線を乗り継いで2時間半ほどの距離でした。</p>
+          <p>赴任当初は、金曜日の夜か土曜日の朝には自宅に戻り、日曜日の夕方に赴任先へ帰るという生活を続けていたそうです。子どもたちの学校行事にも、できる限り参加していました。</p>
+          <p>ところが、半年前から少しずつ帰宅の頻度が減り始めました。最初は隔週、それが3週間に一度となり、最近では月に一度帰ってくるかどうかという状況になっていました。</p>
+
+          <h3>Aさんが気づいていた「変化」</h3>
+          <p>後日、事務所での面談（約90分）で、単身赴任が始まってからの経緯を詳しく伺いました。Aさんが気になっていたのは、帰宅の頻度だけではありませんでした。</p>
+          <ul class="check-list" data-cocoon="リスト＋追加CSS（トップと共通）">
+            <li>半年ほど前から自宅に帰ってくる回数が減った。理由は「仕事が立て込んでいる」「土曜日も仕事がある」など</li>
+            <li>以前はほぼ毎晩あった電話が、週に1〜2回程度になった</li>
+            <li>夜の20時以降に電話をかけても出ないことが増え、翌朝になって「寝ていた」と連絡が来る</li>
+            <li>家族用のクレジットカードの明細に、赴任先の飲食店での1万円前後の支払いが目立つようになった</li>
+            <li>赴任先のスーパーや生活雑貨店での支払いが増え、単身生活にしては食費や日用品の出費が多くなっている</li>
+            <li>子どもたちを連れて赴任先に遊びに行きたいと伝えると、「部屋が狭いから」「仕事で相手ができないから」と断られる</li>
+            <li>次に帰宅する日を尋ねても、「予定がわかったら連絡する」と曖昧にされる</li>
+          </ul>
+
+          <div class="speech-wrap sbp-l" data-cocoon="吹き出し（依頼者）">
+            <div class="speech-person"><div class="speech-icon client"><i class="fa-solid fa-user"></i></div><div class="speech-name">ご依頼者<br>Aさん</div></div>
+            <div class="speech-balloon">
+              <p>最初は本当に仕事が忙しいんだと思っていたんです。慣れない土地で一人で頑張っているんだから、あまり負担をかけちゃいけないと思って。</p>
+              <p>でも、子どもが電話をしても出ないことが増えて。以前はどんなに忙しくても、子どもには折り返してくれる人だったんです。</p>
+              <p>私が知らないところで、誰かと普通に生活しているんじゃないか。そんなことばかり考えるようになってしまいました。</p>
+            </div>
+          </div>
+
+          <h3>面談で整理したご依頼の目的</h3>
+          <p>単身赴任中の浮気調査では、ご依頼者様と対象者が離れて暮らしているため、普段の行動や生活の変化について得られる情報が限られていることがあります。</p>
+          <p>今回も、Aさんは夫の勤務先とマンションの住所は把握されていましたが、何曜日に残業があるのか、休日をどのように過ごしているのかまではわからないとのことでした。</p>
+          <p>面談では、Aさんと一緒に調査の目的を次のように整理しました。</p>
+          <ol>
+            <li>夫が赴任先でどのような生活を送っているのかを確認したい</li>
+            <li>特定の女性と交際している事実があるのかを知りたい</li>
+            <li>浮気をしていた場合には、今後の話し合いや離婚の際に使える証拠を確保しておきたい</li>
+          </ol>
+          <p>面談の時点で、Aさんは離婚を決めていたわけではありません。</p>
+          <p>「何もなければ、それが一番いいんです。ただ、もし本当に別の女性がいるのであれば、今までと同じように暮らしていけるかはわかりません」とお話しされていました。</p>
+
+          <div class="blank-box bb-tab bb-point" data-label="探偵の見立て" data-cocoon="スタイル「タブボックス（ポイント）」">
+            <p>電話に出ない時間帯やカードの利用状況から、仮に交際相手がいるとすれば、週末だけでなく平日にも会っている可能性があると考えました。</p>
+            <p>そこで今回は、特定の曜日だけを調べるのではなく、平日の退勤後から休日にかけての生活を確認する方針としました。</p>
+          </div>
+
+          <!-- ========== 2 ========== -->
+          <h2 id="proposal">ご提案した調査プランと費用</h2>
+          <p>面談の内容をもとに、調査プランをご提案しました。Aさんのご予算は「できれば50万円以内に収めたい」とのことでした。</p>
+          <p>今回は赴任先での夫の生活パターンを把握する必要があるため、木曜日から翌週月曜日までの5日間を調査期間として設定しました。</p>
+          <p>平日は勤務終了後の行動を中心に、休日は日中の外出先や同行者を確認する内容です。また、女性との宿泊が確認された場合には、翌朝の状況も記録できるよう、調査時間を柔軟に配分することにしました。</p>
+          <p>現地の調査員2名を基本とし、合計30時間の調査枠を設定。必要な時間帯に絞って調査を行うことで、ご予算内に収められるプランをご提案しました。</p>
+
+          <h3>お見積もりの内訳</h3>
+          <div class="scrollable-table" data-cocoon="表＋追加CSS（合計行）">
+            <table class="std">
+              <thead><tr><th>項目</th><th>内容</th><th>金額（税込）</th></tr></thead>
+              <tbody>
+                <tr><td>調査員費用</td><td>7,700円 × 2名 × 30時間</td><td class="num">462,000円</td></tr>
+                <tr><td>車両費</td><td>5,500円 × 5日</td><td class="num">27,500円</td></tr>
+                <tr><td>実費（交通費・駐車場代など）</td><td>今回の調査にかかった費用</td><td class="num">5,500円</td></tr>
+                <tr><td>調査報告書作成費</td><td>写真・動画データ、報告書2部</td><td class="num">0円（込み）</td></tr>
+                <tr><td>着手金・その他諸経費</td><td>別途請求なし</td><td class="num">0円</td></tr>
+                <tr class="total"><td colspan="2">合計</td><td class="num">495,000円</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">※ 延長が必要になった場合は、事前にご依頼者様の了承を得たうえで実施する条件としました。<br>※ 料金体系や必要となる調査時間は探偵社・調査内容によって異なります。上記は本事例における想定の料金です。</p>
+
+          <div class="blank-box bb-tab bb-point" data-label="契約前にお伝えしたこと" data-cocoon="スタイル「タブボックス（ポイント）」">
+            <ul>
+              <li>調査期間中は無理に夫から事情を聞き出そうとせず、普段どおりの生活を続けていただくこと</li>
+              <li>夫の帰宅予定や出張など、新たにわかった予定があれば担当者へ連絡していただくこと</li>
+              <li>女性との接触が確認されなかった場合も、その結果を調査報告書にまとめてお渡しすること</li>
+            </ul>
+          </div>
+          <p>調査方法や費用、調査によって得られる証拠の範囲についてご説明し、探偵業法に基づく重要事項説明を行ったうえで、契約を締結しました。</p>
+
+          <!-- ========== 3 ========== -->
+          <h2 id="investigation">実際の調査記録</h2>
+          <p>調査は、赴任先の地域を担当する調査員2名で行いました。Aさんから事前に提供いただいた勤務先と居住先の情報をもとに、夫・Bさんの退勤後や休日の行動を確認していきます。</p>
+          <p>以下は、5日間の調査の流れを日ごとにまとめたものです。</p>
+
+          <h3>DAY 1｜木曜日　何事もなく終わった初日</h3>
+          <p>調査初日の18時過ぎ、Bさんが勤務先の営業所から1人で出てきました。</p>
+          <p>会社を出たBさんは、駅前の定食店に入りました。店内で夕食を済ませ、近くのコンビニで飲み物などを購入したあと、19時40分頃に単身赴任先のマンションへ帰宅しました。</p>
+          <p>その後、再び外出することはなく、女性と接触する様子も確認されませんでした。</p>
+          <p>この日だけを見れば、ごく一般的な単身赴任中の会社員の生活です。</p>
+          <p>調査終了後、Aさんに初日の状況をお伝えしました。</p>
+          <p>「今日は何もなかったんですね。少し安心しました。でも、明日もお願いします」とのことでした。</p>
+          <div class="sticky" data-cocoon="スタイル「付箋風ボックス」"><b>この日の成果：</b>退勤後の行動と居住先を確認。女性との接触は認められず。翌日以降も調査を継続。</div>
+
+          <h3>DAY 2｜金曜日　スーパーで買い物をする2人</h3>
+          <p>この日、Bさんは18時15分頃に勤務先を出ました。向かったのは、営業所から徒歩で数分ほどの場所にある商業施設です。</p>
+          <p>施設の前で待っていたのは、30代後半から40代前半と思われる女性（以下「C」）でした。</p>
+          <p>2人は軽く言葉を交わしたあと、並んで近くのスーパーへ向かいました。</p>
+          <p>店内では、Bさんが買い物かごを持ち、Cが野菜や肉、調味料などを選んでいました。途中、2人で商品を見比べながら話をする場面もありました。</p>
+          <p>買い物を終えると、Bさんが2つの買い物袋を持ち、Cと一緒に歩き出しました。</p>
+          <p>19時10分頃、2人はBさんの単身赴任先のマンションに入りました。</p>
+          <p>それから夜間の確認を続けましたが、確認できた時間帯にCがマンションから出てくることはありませんでした。</p>
+          <p>この時点では、Cが宿泊する可能性があると考え、翌朝も2人の動きを確認することにしました。</p>
+          <div class="sticky"><b>この日の成果：</b>女性Cとの合流、食材の購入、Bさんの居住するマンションへの入館を撮影。女性が宿泊した可能性があるため、翌朝の調査を実施。</div>
+
+          <h3>DAY 3｜土曜日　前夜の女性と一緒に外出</h3>
+          <p>翌朝、8時40分頃。マンションのエントランスからBさんとCが一緒に出てきました。</p>
+          <p>Cは前日とは異なる上着を着用しており、Bさんは前夜のスーツ姿から私服に着替えていました。</p>
+          <p>2人は近くの喫茶店に入り、朝食を取ったあと、駅周辺を歩きました。</p>
+          <p>途中、CがBさんの腕に手を添える場面や、肩を寄せながらスマートフォンの画面を見ている様子を確認しています。</p>
+          <p>その後、2人はマンションへ戻りました。昼前にCが1人で外出し、駅方面へ向かったところまでを記録しました。</p>
+          <p>前日の夜に一緒にマンションへ入り、翌朝も同じ女性と出てくる。前日と当日の記録を合わせることで、宿泊を伴う関係であることを強く推認させる資料が得られました。</p>
+          <p>この日の状況をAさんにお伝えしたところ、しばらく言葉がありませんでした。</p>
+          <p>「一緒に買い物をして、朝ごはんまで食べているんですか。……私たちと暮らしていたときと同じですね」</p>
+          <p>そうおっしゃったあと、予定どおり残りの調査も続けてほしいとのご意向をいただきました。</p>
+          <div class="sticky"><b>この日の成果：</b>前夜にマンションへ入ったCとBさんが翌朝一緒に外出する様子を撮影。前日の記録と合わせ、宿泊を強く裏付ける証拠を1回分取得。</div>
+
+          <h3>DAY 4｜日曜日　まるで夫婦のような休日</h3>
+          <p>日曜日の午前11時頃、BさんはCと駅前で合流しました。</p>
+          <p>2人が向かったのは、郊外にある大型ショッピングモールです。館内の衣料品店を数軒見て回ったあと、生活雑貨店に入りました。</p>
+          <p>タオルや食器などを手に取りながら、どちらにするか相談している様子が見られました。</p>
+          <p>その後、レストランで昼食を取り、午後は家具やインテリアを扱う店舗を見て回りました。</p>
+          <p>モールの外を歩いている際には、2人が手をつなぐ姿も確認できました。</p>
+          <p>特に目立つような行動があったわけではありません。買い物をして、食事をして、次にどこへ行くかを相談する。周囲から見れば、ごく普通の夫婦か交際中の男女に見えたと思います。</p>
+          <p>夕方、2人は駅前で別れ、Bさんはマンションへ帰宅しました。</p>
+          <p>金曜日の買い物や宿泊、土曜日の朝の外出に続き、日曜日も長い時間を一緒に過ごしていることから、2人の関係が一時的なものではない可能性が高まってきました。</p>
+          <div class="sticky"><b>この日の成果：</b>休日の買い物、食事、手をつないで歩く姿を撮影。2人が日常的に親密な関係にあることを示す補足資料を取得。</div>
+
+          <h3>DAY 5｜月曜日　再びマンションへ</h3>
+          <p>最終日は月曜日。Bさんは通常どおり勤務先へ出勤していました。</p>
+          <p>18時50分頃、会社を出たBさんは駅近くの飲食店へ向かいました。店内で待っていたのは、やはりCでした。</p>
+          <p>2人は1時間ほど食事をしたあと、コンビニに立ち寄り、飲み物や翌朝の食事と思われる食品を購入しました。</p>
+          <p>20時15分頃、BさんとCは再びBさんのマンションに入りました。</p>
+          <p>Cは小さめのトートバッグのほかに、衣類などが入っているように見える手提げ袋を持っていました。</p>
+          <p>前回と同様に、その後の状況を確認しました。翌日未明までの契約調査時間内に、Cが退館する様子は認められませんでした。</p>
+          <p>金曜日から土曜日にかけての宿泊記録に加え、休日の親密な行動、そして月曜日の再度の入館と深夜までの滞在。</p>
+          <p>2人の継続的な関係を裏付ける一連の資料が得られたと判断し、Aさんに状況をご報告したうえで、予定の調査を終了しました。</p>
+          <div class="sticky"><b>この日の成果：</b>同一女性との再度のマンションへの入館と深夜までの滞在を確認。複数回の宿泊を伴う関係を強く推認させる記録を取得し、調査を終了。</div>
+
+          <div class="blank-box bb-tab bb-point" data-label="担当調査員からの補足">
+            <p>浮気調査というと、ラブホテルへの出入りを撮影する場面を想像される方が多いかもしれません。しかし、単身赴任中の浮気では、赴任先の住居が交際相手と過ごす場所になっているケースもあります。</p>
+            <p>自宅マンションへの出入りだけでは、不貞関係にあると断定することはできません。そのため今回は、夜間の入館と翌朝の外出、別の日の長時間滞在、休日の親密な行動など、複数の記録を組み合わせることを重視しました。</p>
+            <p>どの程度の証拠が必要になるかは個々の事情によって異なりますが、日時の異なる客観的な記録を積み重ねることは、後の話し合いや法的手続きにおいて重要になります。</p>
+          </div>
+
+          <!-- ========== 4 ========== -->
+          <h2 id="result">調査結果</h2>
+          <div class="stat-boxes" data-cocoon="HTML＋追加CSS（記事テンプレート）">
+            <div><b>2<small>回</small></b>宿泊を伴う行動<br>（うち1回は翌朝も確認）</div>
+            <div><b>218<small>枚</small></b>撮影写真<br>＋ 動画16本</div>
+            <div><b>30<small>時間</small></b>総調査時間<br>（5日間）</div>
+          </div>
+
+          <h3>判明した事実</h3>
+          <p>5日間の調査の結果、夫・Bさんが赴任先で特定の女性Cと継続的に親密な関係にあることを強く示す記録が得られました。</p>
+          <p>初日を除く4日間でCとの行動を確認しており、食材や日用品の買い物、食事、休日の外出など、2人が日常生活の多くを共有している様子が記録されています。</p>
+          <p>特に、金曜日の夜に2人でマンションへ入り、翌朝も一緒に外出した記録と、月曜日の夜に再び入館し深夜まで滞在した記録は、2人の関係を説明するうえで重要な資料となりました。</p>
+          <p>また、Aさんが気にされていたクレジットカードの明細にあるスーパーや飲食店の一部は、実際にBさんとCが利用していた店舗と一致していました。</p>
+          <p>今回の調査だけで交際が始まった時期や、それまでの宿泊頻度を確定することはできませんでしたが、単身赴任先で半同棲に近い生活を送っていることがうかがえる結果となりました。</p>
+
+          <h3>報告の場で</h3>
+          <p>調査終了から1週間後、Aさんに事務所へお越しいただき、調査報告書をお渡ししました。</p>
+          <p>まずは調査期間中の行動を時系列でご説明し、そのあとで撮影した写真をご確認いただきました。</p>
+          <p>Aさんが長い時間、目を留めていらっしゃったのは、2日目にスーパーで買い物をする2人の写真でした。</p>
+          <p>女性が食材を選び、夫が隣で買い物かごを持っている写真です。</p>
+          <div class="speech-wrap sbp-l">
+            <div class="speech-person"><div class="speech-icon client"><i class="fa-solid fa-user"></i></div><div class="speech-name">ご依頼者<br>Aさん</div></div>
+            <div class="speech-balloon">
+              <p>こういう買い物、昔は私とよくしていたんです。子どもが小さい頃は、日曜日になると家族でスーパーに行って。</p>
+              <p>向こうでは一人で寂しい思いをしているんだろうと思っていました。だから、なるべく心配をかけないように、家のことも子どものことも自分でやってきたつもりです。</p>
+              <p>仕事が忙しくて帰れなかったんじゃないんですね。帰らなくてもいい生活が、向こうにあったんですね。</p>
+            </div>
+          </div>
+          <p>しばらく報告書を閉じていらっしゃいましたが、少し時間を置いてから、残りの写真についても説明を聞きたいとおっしゃいました。</p>
+          <p>報告が終わったあと、今後どうされるかについてお話を伺いました。</p>
+          <p>「すぐに主人に連絡したい気持ちもあります。でも、子どもたちの生活もあるので、きちんと考えてからにします」</p>
+          <p>当初のお見積もりの範囲内で調査を終えることができたため、追加費用は発生しませんでした。実費を含めたお支払いの総額は、<strong>495,000円</strong>（税込）でした。</p>
+
+          <!-- ========== 5 ========== -->
+          <h2 id="after">その後 ― 依頼者が選んだ道</h2>
+          <p>報告書を受け取ったあと、Aさんがどのように動かれたのかを時系列でご紹介します。</p>
+          <ol class="step-list" data-cocoon="リスト＋追加CSS（ステップ）">
+            <li><span class="when">報告から1週間後</span><strong>弁護士への相談</strong>離婚や男女問題を扱う弁護士をご紹介しました。Aさんは調査報告書を持参し、証拠の内容について確認してもらうとともに、離婚した場合の財産分与や慰謝料、子どもたちの養育費について説明を受けられました。まずは今後の生活にどの程度の費用が必要になるのかを整理することから始めたそうです。</li>
+            <li><span class="when">報告から3週間後</span><strong>夫との話し合い、不倫の事実を認める</strong>夫が自宅に帰ってきた週末、Aさんは子どもたちのいない時間に、赴任先で交際している女性がいるのではないかと尋ねました。<br>夫は当初、「現地で知り合った友人で、食事をすることはある」と説明したそうです。しかし、調査報告書の写真の一部を示すと、それ以上は否定せず、不倫関係にあることを認めました。<br>夫の説明では、Cとは赴任先で知り合い、1年ほど前から交際するようになったとのことでした。半年ほど前からはCが頻繁にマンションに泊まるようになり、その頃から自宅へ帰る回数も減っていったそうです。</li>
+            <li><span class="when">報告から1か月半後</span><strong>離婚の意思を伝える</strong>夫からは、Cとの関係を解消するので離婚は考え直してほしいという申し出があったそうです。<br>しかしAさんは、不倫そのものだけでなく、家族が夫の帰宅を待っていた間も別の女性との生活を続けていたことに、どうしても気持ちの整理がつかなかったといいます。<br>子どもたちの生活環境や今後の収入について弁護士やご実家とも相談を重ね、最終的に夫婦関係の修復ではなく、離婚を選択されました。</li>
+            <li><span class="when">報告から3か月後</span><strong>慰謝料200万円で合意</strong>弁護士を通じて離婚条件についての交渉が行われました。夫が不倫の事実を認めていたこともあり、不貞の有無そのものを争うことはなく、主に金銭面や子どもたちの今後について話し合いが進められました。<br>最終的には、夫からAさんに対し、<span class="marker-under-red">財産分与とは別に慰謝料200万円</span>を支払うことで合意。子ども2人はAさんと暮らすこととし、養育費や面会交流についても取り決めが行われました。</li>
+            <li><span class="when">報告から4か月後</span><strong>離婚成立、新しい生活へ</strong>離婚条件をまとめた公正証書を作成し、慰謝料の入金を確認したうえで離婚届を提出されました。<br>Aさんは子どもたちの学校や生活環境をなるべく変えたくないという理由から、当面はこれまでの地域で生活を続けることにしたそうです。<br>パート先にも事情を相談し、勤務時間を少し増やしながら、今後の働き方について考えていらっしゃるとのことでした。</li>
+          </ol>
+
+          <div class="blank-box bb-tab bb-point" data-label="最終的な解決内容：協議離婚成立・慰謝料200万円">
+            <ul>
+              <li>夫から慰謝料200万円を受領</li>
+              <li>財産分与は慰謝料とは別に実施</li>
+              <li>子ども2人は依頼者と生活</li>
+              <li>養育費・面会交流について取り決め</li>
+            </ul>
+          </div>
+          <p class="note">※ 慰謝料200万円は夫から受け取った金額であり、調査費用や弁護士費用を差し引いた手取り額ではありません。慰謝料の金額は婚姻期間、不貞の状況、婚姻関係への影響など、個別の事情によって異なります。</p>
+
+          <p>離婚が成立したあと、Aさんから担当者にメールをいただきました。</p>
+          <div class="speech-wrap sbp-l">
+            <div class="speech-person"><div class="speech-icon client"><i class="fa-solid fa-user"></i></div><div class="speech-name">ご依頼者<br>Aさん</div></div>
+            <div class="speech-balloon">
+              <p>先日、無事に離婚届を提出しました。</p>
+              <p>15年も一緒にいたので、離婚してよかったとすぐに思えるわけではありません。これからの生活に不安もあります。</p>
+              <p>でも、次はいつ帰ってくるんだろうとカレンダーを見たり、電話に出ない理由を考えたりすることはなくなりました。</p>
+              <p>あのまま何も知らずに待ち続けるよりも、自分で決められてよかったと思っています。ありがとうございました。</p>
+            </div>
+          </div>
+
+          <!-- ========== 調査員コメント ========== -->
+          <h2 id="comment">担当調査員のコメント</h2>
+          <div class="speech-wrap sbp-r" data-cocoon="吹き出し（調査員・右）">
+            <div class="speech-person"><div class="speech-icon detective"><i class="fa-solid fa-user-tie"></i></div><div class="speech-name">担当調査員</div></div>
+            <div class="speech-balloon">
+              <p>単身赴任中の浮気調査は、同居されているご夫婦の調査とは少し異なる難しさがあります。</p>
+              <p>一緒に暮らしていれば、帰宅時間や服装、休日の過ごし方などから、ある程度の行動パターンを把握できることがあります。しかし、離れて暮らしている場合は、そもそも対象者が普段どのような生活を送っているのかわからないケースが少なくありません。</p>
+              <p>今回も、調査を始めるまでは、女性と会う曜日や時間帯について明確な情報がありませんでした。そのため、平日と休日の両方を調査対象にしたことが、結果につながったと考えています。</p>
+              <p>また、今回のように赴任先のマンションで女性と過ごしているケースでは、ラブホテルの利用がなくても、不貞を裏付ける資料を集められる場合があります。宿泊の状況や滞在時間、2人の関係性がわかる場面を、客観的な記録として残すことが大切です。</p>
+              <p>Aさんにとっては、浮気の事実そのものと同じくらい、夫が別の女性と日常生活を送っていたことがつらかったのではないかと思います。</p>
+              <p>調査の結果をお伝えする際には、得られた事実と、そこから考えられる可能性を混同しないようにしています。私たちが推測だけでご依頼者様の今後を左右するようなことがあってはいけないからです。</p>
+              <p>今回、Aさんは離婚という道を選ばれましたが、もちろん、それがすべての方にとっての正解というわけではありません。離れて暮らしているからこそ見えなくなっていた事実を明らかにし、ご自身で今後の生活を決めるための材料をお渡しする。それが私たちの役割だと考えています。</p>
+            </div>
+          </div>
+
+          <div class="sister-cta" data-cocoon="HTML＋追加CSS（トップと共通）">
+            <p class="head">「もしかして」と感じたら、探偵の窓口へ</p>
+            <p>単身赴任中の夫や妻の様子が以前と変わった。帰宅の頻度が減った。連絡が取れない時間が増えた。離れて暮らしているからこそ、確かめることもできず、不安を抱え続けている方もいらっしゃいます。</p>
+            <p>浮気をしていると決めつける必要はありません。まずは、今の状況でどのような調査ができるのか、どの程度の費用がかかるのかを専門家に相談するという方法もあります。</p>
+            <p>探偵紹介サービス「探偵の窓口」では、ご相談内容やご予算、調査を希望される地域などをうかがい、状況に合った探偵社をご紹介します。</p>
+            <p class="disclose">※「探偵の窓口」は、探偵実話の運営会社が運営する探偵紹介サービスです。</p>
+            <p class="micro-copy">＼ 相談無料・匿名OK ／</p>
+            <p><a class="btn-cta" href="https://tantei-mado.jp/">探偵の窓口で相談する</a></p>
+          </div>
+          <!-- ▲ 本文ここまで -->
+        </div>
+
+        <footer>
+          <div class="entry-tags" data-cocoon="カテゴリー・タグ（設定のみ）">
+            <a href="./#new" class="cat">浮気・不倫調査</a>
+          </div>
+
+          <div class="share" data-cocoon="SNSシェアボタン（設定のみ）">
+            <div class="share-title">この事例をシェアする</div>
+            <div class="share-buttons">
+              <a href="#" class="x"><i class="fa-brands fa-x-twitter"></i><span>ポスト</span></a>
+              <a href="#" class="fb"><i class="fa-brands fa-facebook"></i><span>シェア</span></a>
+              <a href="#" class="hb"><b style="font-size:15px">B!</b><span>はてブ</span></a>
+              <a href="#" class="ln"><i class="fa-brands fa-line"></i><span>LINE</span></a>
+              <a href="#" class="cp"><i class="fa-regular fa-copy"></i><span>コピー</span></a>
+            </div>
+          </div>
+
+          <div class="author-box" data-cocoon="投稿者情報（プロフィール設定）">
+            <div class="avatar"><i class="fa-solid fa-book-open"></i></div>
+            <div>
+              <div class="label">この記事を編集した人</div>
+              <div class="name">探偵実話 編集部</div>
+              <p>提携探偵社から寄稿された調査記録を、編集部が確認・編集して掲載しています。専門用語の補足や、個人を特定できる情報の確認を行っています。</p>
+            </div>
+          </div>
+        </footer>
+      </article>
+
+      <nav class="pager" data-cocoon="ページ送りナビ（設定のみ）">
+        <a href="tantei-note-sample.html" class="prev"><span class="thumb"><span class="img ph-station"></span></span><span><small>&lt; 前の記事</small>「出張が増えた妻」――週末の"研修"の正体と、離婚・親権の行方</span></a>
+        <a href="tantei-note-sample.html" class="next"><span class="thumb"><span class="img ph-phone"></span></span><span><small>次の記事 &gt;</small>マッチングアプリで知り合った相手との浮気。調査2日で判明した二重生活</span></a>
+      </nav>
+
+      <section data-cocoon="関連記事（設定のみ・縦型カード3列）">
+        <div class="related-title">あわせて読みたい事例</div>
+        <div class="related-cards">
+          <a href="tantei-note-sample.html" class="entry-card">
+            <div class="thumb"><span class="cat-label">浮気・不倫調査</span><div class="img ph-012"></div></div>
+            <div class="title">「残業が増えた夫」――3日間の調査で判明した、職場の同僚女性との関係</div>
+            <p class="snippet"><b>結末：慰謝料120万円・再構築</b></p>
+          </a>
+          <a href="tantei-note-sample.html" class="entry-card">
+            <div class="thumb"><span class="cat-label">浮気・不倫調査</span><div class="img ph-gym"></div></div>
+            <div class="title">ジム通いを始めた妻。相手はパーソナルトレーナーだった</div>
+            <p class="snippet"><b>結末：慰謝料150万円・再構築</b></p>
+          </a>
+          <a href="tantei-note-sample.html" class="entry-card">
+            <div class="thumb"><span class="cat-label">浮気・不倫調査</span><div class="img ph-tea"></div></div>
+            <div class="title">調査の結果「浮気なし」。それでも依頼してよかったと語る理由</div>
+            <p class="snippet"><b>結末：浮気なし・夫婦で話し合い</b></p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== サイドバー ===== -->
+    <aside class="sidebar" data-cocoon="サイドバー（ウィジェット）">
+      <div class="widget">
+        <form class="search-box" role="search" onsubmit="return false;">
+          <input type="search" placeholder="キーワードで事例を検索" aria-label="サイト内検索">
+          <button type="submit" aria-label="検索"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+      </div>
+
+      <div class="widget" data-cocoon="人気記事 ウィジェット（ランキング）">
+        <h3 class="widget-title"><i class="fa-solid fa-crown"></i>よく読まれている事例</h3>
+        <ol class="rank-list">
+          <li><a href="tantei-note-sample.html"><span class="thumb"><span class="no">1</span><span class="img ph-012"></span></span><span class="t">「残業が増えた夫」――3日間の調査で判明した、職場の同僚女性との関係</span></a></li>
+          <li><a href="tantei-note-sample.html"><span class="thumb"><span class="no">2</span><span class="img ph-tea"></span></span><span class="t">調査の結果「浮気なし」。それでも依頼してよかったと語る理由</span></a></li>
+          <li><a href="tantei-note-sample-02.html"><span class="thumb"><span class="no">3</span><span class="img ph-sample02"></span></span><span class="t">「帰宅が月に一度になった夫」――5日間の調査で判明した、単身赴任先でのもう一つの生活</span></a></li>
+          <li><a href="tantei-note-sample.html"><span class="thumb"><span class="no">4</span><span class="img ph-window"></span></span><span class="t">40年連れ添った夫の浮気。熟年離婚を決意するまで</span></a></li>
+          <li><a href="tantei-note-sample.html"><span class="thumb"><span class="no">5</span><span class="img ph-ring"></span></span><span class="t">婚約者の「年収」と「離婚歴」――結婚前調査で見えた本当の姿</span></a></li>
+        </ol>
+      </div>
+
+      <div class="widget" data-cocoon="カテゴリー ウィジェット">
+        <h3 class="widget-title"><i class="fa-solid fa-folder-open"></i>調査の種類</h3>
+        <ul class="cat-list">
+          <li><a href="./#new"><span>浮気・不倫調査</span><span class="cnt">(48)</span></a></li>
+          <li><a href="./#new"><span>素行調査</span><span class="cnt">(9)</span></a></li>
+          <li><a href="./#new"><span>結婚前調査</span><span class="cnt">(7)</span></a></li>
+          <li><a href="./#new"><span>人探し</span><span class="cnt">(9)</span></a></li>
+        </ul>
+      </div>
+
+      <div class="widget" data-cocoon="ナビメニュー ウィジェット">
+        <h3 class="widget-title"><i class="fa-solid fa-book-open"></i>お役立ちコラム</h3>
+        <ul class="cat-list">
+          <li><a href="#"><span>自力の浮気調査が裁判で"逆効果"になる5つのパターン</span></a></li>
+          <li><a href="#"><span>慰謝料請求で「足りる証拠」と「足りない証拠」</span></a></li>
+          <li><a href="#"><span>浮気の証拠をつかんだ直後にやってはいけない3つのこと</span></a></li>
+          <li><a href="#"><span>新居に入る前の15分チェック</span></a></li>
+          <li><a href="#"><span>契約してはいけない探偵事務所の特徴</span></a></li>
+        </ul>
+        <a href="#" class="widget-more">お役立ちコラム一覧へ<i class="fa-solid fa-angle-right"></i></a>
+      </div>
+
+      <div data-cocoon="カスタムHTML（バナー）">
+        <a href="https://tantei-mado.jp/" class="side-sister">
+          <div class="s">どの探偵社がいいか迷ったら</div>
+          <div class="m">探偵の窓口</div>
+          <span class="go">探偵社の紹介を受ける</span>
+        </a>
+      </div>
+
+    </aside>
+
+  </div>
+</div>
+
+<!-- ==================== フッター ==================== -->
+<footer class="footer" data-cocoon="フッターウィジェット＋フッターメニュー">
+  <div class="wrap">
+    <div class="footer-widgets">
+      <div>
+        <div class="f-logo">探偵実話</div>
+        <p style="margin:0">実録・調査事例集<br>探偵が受けた依頼の、相談から結末までの記録。</p>
+      </div>
+      <div>
+        <h4>調査の種類</h4>
+        <ul>
+          <li><a href="tantei-note-sample.html">浮気・不倫調査</a></li>
+          <li><a href="tantei-note-sample.html">素行調査</a></li>
+          <li><a href="tantei-note-sample.html">結婚前調査</a></li>
+          <li><a href="tantei-note-sample.html">人探し・所在調査</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>探偵実話について</h4>
+        <ul>
+          <li><a href="#">運営者情報</a></li>
+          <li><a href="#">利用規約</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+          <li><a href="#">お問い合わせ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      運営：株式会社○○（探偵紹介サービス「探偵の窓口」運営）<br>
+      掲載している事例は、提携探偵社から寄稿を受け、ご依頼者様の同意を得たうえで内容を一部変更しています。<br>
+      &copy; 2026 探偵実話
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="go-top" aria-label="ページトップへ"><i class="fa-solid fa-angle-up"></i></a>
+
+<nav class="mobile-menu" data-cocoon="モバイルフッターメニュー（設定のみ）">
+  <a href="#"><i class="fa-solid fa-bars"></i>メニュー</a>
+  <a href="./"><i class="fa-solid fa-house"></i>ホーム</a>
+  <a href="#"><i class="fa-solid fa-magnifying-glass"></i>検索</a>
+  <a href="#"><i class="fa-solid fa-arrow-up"></i>トップ</a>
+  <a href="#"><i class="fa-solid fa-outdent"></i>サイドバー</a>
+</nav>
+
+<button type="button" class="cocoon-toggle" aria-pressed="false"><i class="fa-solid fa-layer-group"></i>Cocoon機能を表示</button>
+
+<script>
+  // 確認用：各ブロックが Cocoon のどの機能に対応するかを表示
+  (function () {
+    var btn = document.querySelector('.cocoon-toggle');
+    btn.addEventListener('click', function () {
+      var on = document.body.classList.toggle('show-cocoon');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.lastChild.textContent = on ? 'Cocoon機能を隠す' : 'Cocoon機能を表示';
+    });
+  })();
+</script>
+</body>
+</html>
