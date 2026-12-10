@@ -100,6 +100,28 @@ Version:    1.1.3
 }
 .article .btn-key:hover { background: #6f1427; color: #fff; }
 
+/* ===== 新着の事例（[new_list] を縦型カード2列にする） =====
+   インデックスのカードタイプ設定は [new_list] には効かないため、CSS で2列にする。
+   フロントページ本文には次の形で貼る（class="case-cards" がこのCSSの目印）
+   [new_list count=6 type="large_thumb" snippet=1 date=1 cats="事例カテゴリーのID" class="case-cards"] */
+.case-cards.widget-entry-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+.case-cards.widget-entry-cards .a-wrap { max-width: none; margin: 0; padding: 0; }
+.case-cards.widget-entry-cards .a-wrap:hover { background: none; }
+.case-cards .e-card { margin: 0; }
+.case-cards .card-thumb { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; }
+.case-cards .card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.case-cards .a-wrap:hover .card-thumb img { transform: scale(1.05); }
+.case-cards .card-thumb::after {
+  content: "※イメージ"; position: absolute; right: 6px; bottom: 6px; z-index: 2; font-size: 10px; line-height: 1.6;
+  color: rgba(255,255,255,.9); background: rgba(0,0,0,.35); padding: 0 6px; border-radius: 2px;
+}
+.case-cards .card-content { margin: 0; padding: 0; }
+.case-cards .card-title { font-size: 15.5px; font-weight: 700; line-height: 1.6; margin: 12px 0 8px; transition: color .2s; }
+.case-cards .a-wrap:hover .card-title { color: #9c1c38; }
+.case-cards .card-snippet { font-size: 12.5px; color: #666; line-height: 1.7; }
+.case-cards .card-meta { margin-top: 8px; font-size: 11.5px; color: #999; }
+@media (max-width: 520px) { .case-cards.widget-entry-cards { grid-template-columns: minmax(0, 1fr); } }
+
 /* ===== お役立ちコラム（[new_list] を番号付きのテキストリストにする） ===== */
 .column-list { counter-reset: col; border-top: 1px solid #e2e2e2; }
 .column-list .card-thumb { display: none; }
