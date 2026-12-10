@@ -34,7 +34,7 @@
   - 置き場所は各自のPCの任意の場所でよい（例: `tantei-note` と同じ階層に `ref-cocoon-theme/` を作る）。バージョンごとにフォルダを分ける（例: `ref-cocoon-theme/cocoon-master-2.9.6.3/cocoon-master/`）
   - 参照するのは、上の表と同じバージョンのフォルダ
   - このフォルダはリポジトリに入れない
-- Cocoon をアップデートしたら、参照用フォルダに新しいバージョンのフォルダを追加し、上の表のバージョンを更新する。旧版と新版の `lib/page-settings/` を比べて、スキン jitsuwa で使っているキーに変更がないか確認したうえで、子テーマの動作を確認し直す
+- Cocoon をアップデートしたら、参照用フォルダに新しいバージョンのフォルダを追加し、上の表のバージョンを更新する。旧版と新版の `lib/page-settings/` を比べて、スキン jitsuwa で使っているキーに変更がないか確認したうえで、子テーマの動作を確認し直す。10章「Cocoon の仕様に関する知見」の内容がまだ正しいかも確認する
 - `.github/workflows/ftp-deploy.yml` はモックのプレビュー用で、子テーマ制作とは関係ない。Sync fork で `main` が更新されると動いてしまうため、**この Fork では GitHub Actions を無効にしておく**（Settings → Actions → General → Actions permissions で「Disable actions」）
 
 ## 2. パターンの呼び名
@@ -108,3 +108,21 @@
 - 子テーマに関するルールや知見は、このファイルに追記してよい
 - 追記・変更は、依頼者に内容を確認してから行う
 - 冒頭の役割の1行は、削除・変更しない
+
+## 10. Cocoon の仕様に関する知見
+
+親テーマのソースで確認した仕様のうち、モックの実装メモと食い違うものや、子テーマの実装に関わるものを記録する。見出しに確認したバージョンを書き、Cocoon をアップデートしたら内容がまだ正しいか確認する。
+
+### タブボックスのラベル（2.9.6.3 で確認）
+
+- クラシックエディターの「スタイル」で入れるタブボックス（`blank-box bb-tab bb-point` など）のラベルは、`::before` ではない。ページ出力時に、タブボックスの開始タグの直後へ `<div class="bb-label"><span class="fa"></span></div>` が挿入される（`lib/page-speed-up/minify-html.php`）
+  - アイコンは `.bb-label .fa::before`、文字（POINT など）は `.bb-label::after` の CSS で出している
+- そのため、`top2/cocoon-memo-article.md` 4章の `.blank-box.bb-point[data-label]::before { content: ... attr(data-label); }` は効かない。CSS の `attr()` では親要素の `data-label` も読めない
+- 子テーマでの対応: `functions.php` の `jitsuwa_tab_box_custom_label()` が、`data-label` のあるタブボックスのラベルを `<div class="bb-label bb-label-custom">…<span class="bb-label-text">（data-label の文言）</span></div>` に書き換える。フィルターは `code_minify_call_back`（Cocoon がラベルを挿入したあとのページ全体の HTML に掛かる）。表示の調整は `style.css` の「タブボックス」の部分
+  - 記事本文の書き方は実装メモのまま（`data-label="…"` を書く）でよい
+- 枠とラベルの色は `.blank-box.bb-point`（枠）と `.blank-box.bb-tab.bb-point .bb-label`（ラベルの背景）で変える
+
+### サイドバーの追従（2.9.6.3 で確認）
+
+- `top2/cocoon-memo.md` 7章にある「Cocoon設定 > サイドバーで『最後のウィジェットを追従』」という設定は存在しない
+- 追従させたいウィジェット（探偵の窓口バナー）は、外観 > ウィジェットの「サイドバースクロール追従」エリア（ID `sidebar-scroll`）に置く

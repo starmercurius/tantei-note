@@ -2,7 +2,7 @@
 
 /*!
 Theme Name: Cocoon Child
-Description: Cocoon専用の子テーマ
+Description: Cocoon専用の子テーマ（探偵実話 ― 実録・調査事例集）
 Theme URI: https://wp-cocoon.com/
 Author: わいひら
 Author URI: https://nelog.jp/
@@ -11,16 +11,225 @@ Version:    1.1.3
 */
 
 /************************************
-** 子テーマ用のスタイルを書く
+** 探偵実話（top2）
+** - 元にしたモック: top2/index.html、top2/tantei-note-sample.html
+** - 「追加CSS」は top2/cocoon-memo.md 6章、top2/cocoon-memo-article.md 4章から移植
+** - Cocoon設定の値はスキン skins/jitsuwa/functions.php で固定している
+** - アイコンのコードは Font Awesome 4（スキンで固定）
+**
+** 色
+**   キー #9c1c38 / キー（濃）#6f1427 / キー（淡）#fbf1f3
+**   サブ #2d78c0 / 窓口ボタン #e4473c（影 #a2302a）/ 線 #e2e2e2
 ************************************/
-/*必要ならばここにコードを書く*/
+
+/* =====================================================
+   Cocoon標準との差を埋める部分（モックの見た目に合わせる）
+   ===================================================== */
+
+/* ===== 通知エリア ===== */
+.notice-area { font-size: 13.5px; padding: 8px 16px; line-height: 1.6; }
+.notice-area-link:hover { opacity: 1; }
+.notice-area-link:hover .notice-area { background-color: #6f1427; }
+.notice-area-message::after { content: "\f054"; font-family: FontAwesome; font-size: 11px; margin-left: 6px; }
+
+/* ===== ヘッダー（トップメニュー） ===== */
+#header-container { border-bottom: 1px solid #e2e2e2; }
+.header-site-logo-image { height: 38px; width: auto; }
+/* メニュー項目の「説明」欄に入れた英字（HOME / AFFAIR …） */
+#navi .navi-in a { font-size: 14px; font-weight: 500; border-radius: 6px; }
+#navi .navi-in a:hover { background-color: #fbf1f3; color: #9c1c38; }
+#navi .navi-in .item-description { font-size: 10px; color: #999; letter-spacing: .08em; font-weight: 400; }
+
+/* ===== アピールエリア（暗い重ね＋白文字。Cocoon標準の白い箱は使わない） ===== */
+.appeal { position: relative; background-position: center 40%; }
+.appeal::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(40,12,22,.55), rgba(40,12,22,.72));
+}
+.appeal::after { content: "※画像はイメージです"; position: absolute; right: 10px; bottom: 8px; font-size: 10.5px; color: #fff; opacity: .7; }
+.appeal-in { position: relative; z-index: 1; }
+.appeal-content { background: none; color: #fff; max-width: 720px; padding: 56px 20px 64px; }
+.appeal-title { font-size: 38px; font-weight: 700; line-height: 1.5; margin: 0 0 18px; letter-spacing: .05em; }
+.appeal-title .appeal-eyebrow { display: block; font-size: 12.5px; font-weight: 400; letter-spacing: .3em; margin: 0 0 14px; opacity: .85; }
+.appeal-title .appeal-em { background: linear-gradient(transparent 62%, rgba(228,71,60,.75) 62%); padding: 0 .1em; }
+.appeal-message { font-size: 15px; margin: 0 auto 30px; max-width: 34em; opacity: .95; }
+.appeal-content .appeal-button {
+  color: #9c1c38; font-weight: 700; font-size: 15px; padding: 14px 40px; border-radius: 40px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: transform .2s;
+}
+.appeal-content .appeal-button:hover { color: #9c1c38; opacity: 1; transform: translateY(-2px); }
+
+/* ===== カード・ウィジェットの角丸（cocoon-memo.md 6章の最後） ===== */
+.main, .sidebar .widget { border-radius: 8px; }
+
+/* ===== サイドバー：見出しは白地＋キー色の下線 ===== */
+.sidebar h2,
+.sidebar h3 {
+  background: none; color: #333; font-size: 15px; font-weight: 700;
+  padding: 0 0 8px; margin: 0 0 14px; border-radius: 0; border-bottom: 2px solid #9c1c38;
+}
+
+/* ===== フッター ===== */
+#footer { border-top: 4px solid #9c1c38; font-size: 13.5px; }
+#footer a { text-decoration: none; }
+#footer a:not(.sns-button):hover { background: none; color: #fff; }
+.footer-bottom .copyright { font-size: 11.5px; line-height: 1.9; }
+
+/* ===== フロントページ（固定ページ）のタイトルなどを出さない ===== */
+.home.page .article-header { display: none; }
+
+/* =====================================================
+   トップページ（cocoon-memo.md 6章「追加CSS」）
+   ===================================================== */
+
+/* ===== 見出し ===== */
+.article h2 {
+  background: #fbf1f3; border-left: 6px solid #9c1c38; border-radius: 0 6px 6px 0;
+  color: #333; padding: 12px 16px 12px 18px; font-size: 21px;
+}
+.article h2 small { font-size: 11px; color: #9c1c38; letter-spacing: .18em; font-weight: 500; margin-left: 12px; }
+.article h3 { border: none; border-bottom: 2px solid #e2e2e2; position: relative; padding: 0 0 8px; }
+.article h3::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 64px; height: 2px; background: #9c1c38; }
+
+/* ===== リード文・中央ボタン ===== */
+.article .lead { color: #666; font-size: 14.5px; }
+.article .center-btn { text-align: center; margin-top: 30px; }
+.article .btn-key {
+  display: inline-block; background: #9c1c38; color: #fff; text-decoration: none; font-weight: 700;
+  padding: 12px 44px; border-radius: 40px;
+}
+.article .btn-key:hover { background: #6f1427; color: #fff; }
+
+/* ===== お役立ちコラム（[new_list] を番号付きのテキストリストにする） ===== */
+.column-list { counter-reset: col; border-top: 1px solid #e2e2e2; }
+.column-list .card-thumb { display: none; }
+.column-list a {
+  counter-increment: col; display: flex; align-items: center; gap: 16px;
+  padding: 16px 8px; border-bottom: 1px solid #e2e2e2; text-decoration: none; color: #333;
+}
+.column-list a::before {
+  content: counter(col, decimal-leading-zero); flex: none; width: 28px;
+  font: 700 18px Georgia, "Times New Roman", serif; color: #9c1c38;
+}
+.column-list a::after { content: "›"; margin-left: auto; padding-left: 8px; color: #9c1c38; font-weight: 700; }
+.column-list a:hover { background: #fbf1f3; }
+.column-list a:hover .card-title { color: #9c1c38; }
+.column-list .card-title { font-size: 15px; font-weight: 700; line-height: 1.6; }
+.column-list .card-snippet { font-size: 12.5px; color: #666; line-height: 1.6; }
+
+/* ===== 掲載ポリシー（白抜きボックス＋チェックリスト） ===== */
+.policy-box { border-color: #9c1c38; border-radius: 8px; position: relative; padding-top: 26px; }
+.policy-box::before {
+  content: "掲載ポリシー"; position: absolute; top: -14px; left: 16px;
+  background: #9c1c38; color: #fff; font-size: 13px; font-weight: 700; padding: 2px 14px; border-radius: 4px;
+}
+.article .check-list { list-style: none; margin: 0; padding: 0; }
+.article .check-list li { position: relative; padding: 6px 0 6px 28px; }
+.article .check-list li::before { content: "✓"; position: absolute; left: 4px; top: 6px; color: #9c1c38; font-weight: 700; }
+
+/* ===== 探偵の窓口への導線 ===== */
+.sister-cta {
+  margin-top: 36px; border-radius: 10px; background: #fff7f5; border: 1px solid #f3cfc9;
+  padding: 28px 24px 30px; text-align: center;
+}
+.sister-cta p { margin: 0 0 6px; }
+.sister-cta .head { font-size: 19px; font-weight: 700; }
+.sister-cta .disclose { font-size: 12px; color: #666; }
+.sister-cta .micro-copy { font-size: 13px; font-weight: 700; color: #e4473c; margin: 18px 0 8px; }
+.sister-cta .btn-cta {
+  display: inline-block; width: min(100%, 420px); background: #e4473c; color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 16px; padding: 15px 20px; border-radius: 8px; box-shadow: 0 5px 0 #a2302a;
+}
+.sister-cta .btn-cta:hover { transform: translateY(3px); box-shadow: 0 2px 0 #a2302a; color: #fff; }
+
+/* ===== FAQ（details 要素） ===== */
+.faq details { border: 1px solid #e2e2e2; border-radius: 8px; margin-bottom: 10px; background: #fff; }
+.faq summary { list-style: none; cursor: pointer; position: relative; padding: 15px 46px 15px 56px; font-weight: 700; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before, .faq details p::before {
+  position: absolute; left: 16px; width: 28px; height: 28px; border-radius: 50%;
+  text-align: center; line-height: 28px; font-size: 13px; font-weight: 700; color: #fff;
+}
+.faq summary::before { content: "Q"; top: 13px; background: #9c1c38; }
+.faq summary::after { content: "+"; position: absolute; right: 18px; top: 11px; font-size: 22px; color: #999; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p {
+  position: relative; margin: 0 16px; padding: 14px 4px 16px 40px;
+  border-top: 1px dashed #e2e2e2; font-size: 14.5px; color: #666;
+}
+.faq details p::before { content: "A"; left: 0; top: 13px; background: #2d78c0; }
+
+/* =====================================================
+   記事ページ（cocoon-memo-article.md 4章「追加CSS」）
+   ===================================================== */
+
+/* ===== 事例の概要 ===== */
+.case-summary { position: relative; border: 2px solid #9c1c38; border-radius: 8px; padding: 26px 18px 16px; margin: 0 0 32px; }
+.case-summary::before {
+  content: "この事例の概要"; position: absolute; top: -14px; left: 16px;
+  background: #9c1c38; color: #fff; font-size: 13px; font-weight: 700; padding: 2px 14px; border-radius: 4px;
+}
+.case-summary table { width: 100%; border: none; margin: 0; }
+.case-summary th, .case-summary td { border: none; border-bottom: 1px dashed #e2e2e2; background: none; padding: 9px 10px; text-align: left; }
+.case-summary tr:last-child th, .case-summary tr:last-child td { border-bottom: none; }
+.case-summary th { width: 7.5em; color: #9c1c38; white-space: nowrap; }
+@media (max-width: 600px) {
+  .case-summary th, .case-summary td { display: block; width: auto; padding: 0 4px; }
+  .case-summary th { padding-top: 10px; border-bottom: none; font-size: 12.5px; }
+  .case-summary td { padding-bottom: 10px; }
+}
+
+/* ===== 依頼者・調査対象（2列のボックス） ===== */
+.person-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 24px; }
+@media (max-width: 600px) { .person-boxes { grid-template-columns: 1fr; } }
+.person-boxes > div { border: 1px solid #e2e2e2; border-radius: 8px; padding: 14px 18px 6px; }
+.person-boxes .who { font-weight: 700; color: #9c1c38; margin: 0 0 6px; }
+.person-boxes ul { font-size: 14px; }
+
+/* ===== タブボックス（ポイント）：色をサブカラーに、ラベルを data-label の見出しに =====
+   Cocoon 2.9.6.3 のラベルは ::before ではなく、出力時に挿入される .bb-label 要素。
+   data-label がある場合は functions.php で .bb-label-custom と文言（.bb-label-text）を入れている */
+.blank-box.bb-point { border-color: #2d78c0; }
+.blank-box.bb-tab.bb-point .bb-label { background-color: #2d78c0; }
+.blank-box.bb-tab .bb-label-custom::after { content: none; }
+.blank-box.bb-tab .bb-label-custom .bb-label-text { font-family: "Noto Sans JP", sans-serif; font-weight: 700; }
+
+/* ===== 表：合計行 ===== */
+.article table.std td.num { text-align: right; white-space: nowrap; }
+.article table.std tr.total td { background: #fbf1f3; font-weight: 700; }
+.article table.std tr.total td.num { color: #9c1c38; font-size: 16px; }
+.article .note { font-size: 12.5px; color: #666; }
+
+/* ===== 付箋風ボックス（この日の成果）の色 ===== */
+.article .sticky { border-left-color: #9c1c38; }
+.article .sticky b { color: #9c1c38; }
+
+/* ===== 数字で見る調査結果 ===== */
+.stat-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 30px; }
+@media (max-width: 600px) { .stat-boxes { grid-template-columns: 1fr; } }
+.stat-boxes > div { border: 1px solid #e2e2e2; border-top: 4px solid #9c1c38; border-radius: 6px; text-align: center; padding: 14px 10px 12px; font-size: 12.5px; color: #666; }
+.stat-boxes b { display: block; font-size: 28px; color: #9c1c38; line-height: 1.3; }
+.stat-boxes b small { font-size: 14px; }
+
+/* ===== その後の経過（番号付きステップ） ===== */
+.article .step-list { counter-reset: s; list-style: none; padding: 0; }
+.article .step-list li { counter-increment: s; position: relative; padding: 0 0 22px 54px; }
+.article .step-list li::before {
+  content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%;
+  background: #9c1c38; color: #fff; font-weight: 700; text-align: center; line-height: 36px;
+}
+.article .step-list li::after { content: ""; position: absolute; left: 17px; top: 40px; bottom: 4px; width: 2px; background: #e2e2e2; }
+.article .step-list li:last-child::after { display: none; }
+.article .step-list strong { display: block; }
+.article .step-list .when { display: inline-block; font-size: 11.5px; font-weight: 700; color: #9c1c38; background: #fbf1f3; padding: 0 8px; border-radius: 3px; }
 
 /************************************
 ** レスポンシブデザイン用のメディアクエリ
 ************************************/
 /*1023px以下*/
 @media screen and (max-width: 1023px){
-  /*必要ならばここにコードを書く*/
+  /* ロゴの高さ（スマホ 30px） */
+  .header-site-logo-image { height: 30px; }
 }
 
 /*834px以下*/
@@ -30,5 +239,9 @@ Version:    1.1.3
 
 /*480px以下*/
 @media screen and (max-width: 480px){
-  /*必要ならばここにコードを書く*/
+  .appeal-content { padding: 40px 8px 48px; }
+  .appeal-title { font-size: clamp(22px, 6.6vw, 28px); }
+  .appeal-message { font-size: 14px; }
+  .article h2 { font-size: 18.5px; }
+  .sister-cta { padding: 22px 16px 26px; }
 }
