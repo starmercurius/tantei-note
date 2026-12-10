@@ -30,7 +30,11 @@
 2. 「Code」→「Download ZIP」でダウンロードする（リポジトリ全体が入っている）
 3. 展開し、中の `wp-themes/themes/cocoon-child/` だけを `wp-content/themes/` に置く（ローカルは XAMPP、本番は FTP でアップロード）
 
-- Cocoon をアップデートしたら、上の表のバージョンを更新し、子テーマの動作を確認し直す
+- 親テーマのソースは、キー名（`OP_*` 定数）や公式サンプルスキンを確認するための参照用として、リポジトリの外に置く
+  - 置き場所は各自のPCの任意の場所でよい（例: `tantei-note` と同じ階層に `ref-cocoon-theme/` を作る）。バージョンごとにフォルダを分ける（例: `ref-cocoon-theme/cocoon-master-2.9.6.3/cocoon-master/`）
+  - 参照するのは、上の表と同じバージョンのフォルダ
+  - このフォルダはリポジトリに入れない
+- Cocoon をアップデートしたら、参照用フォルダに新しいバージョンのフォルダを追加し、上の表のバージョンを更新する。旧版と新版の `lib/page-settings/` を比べて、スキン jitsuwa で使っているキーに変更がないか確認したうえで、子テーマの動作を確認し直す
 - `.github/workflows/ftp-deploy.yml` はモックのプレビュー用で、子テーマ制作とは関係ない。Sync fork で `main` が更新されると動いてしまうため、**この Fork では GitHub Actions を無効にしておく**（Settings → Actions → General → Actions permissions で「Disable actions」）
 
 ## 2. パターンの呼び名
