@@ -5,6 +5,20 @@
 - 上流（モック担当）: `arakaki-11/tantei-note` ／ このFork: `starmercurius/tantei-note`
 - デザインの詳細は `docs/site-mock.md`（モック担当の管理物。参照のみ）
 
+## 0. 方針の変更（2026-12-11）
+
+- Cocoon の子テーマ制作は一旦止め、このメディア専用の独自テーマ **tantei-jitsuwa** の制作を進める
+  - 子テーマに戻す可能性もあるため、子テーマは削除せずに残す
+- テーマフォルダ: `wp-themes/themes/tantei-jitsuwa/`（親テーマなし。Cocoon を使わない）
+  - テキストドメインは `tantei-jitsuwa`。PHP の関数・定数・クラス、オプション名、ACF のフィールド名、CSS/JS のハンドル名の接頭辞は `tjtw`（`tjtw_` `TJTW_` `tjtw-`）
+- 元にするモック: top2（トップ `top2/index.html`、記事 `top2/tantei-note-sample.html`・`top2/tantei-note-sample-02.html`）
+  - Cocoon の部品（目次・吹き出し・タブボックスなど）の見た目は、テーマ側で作り直す
+- 事例データ（CASE No.・依頼者・対象・期間・費用・結果・その後・結末ラベル）は、本文・抜粋・カテゴリー・タグなど WordPress 標準の機能で持たせるのを基本とする
+  - Advanced Custom Fields のカスタムフィールドにするのは、本文の外（カードの結末ラベル、一覧での絞り込みなど）で使う項目だけに絞る。むやみに増やさない（フィールドの管理と投稿の入力の手間を増やさないため）
+  - どの項目をカスタムフィールドにするかは、制作を始めるときに決める
+- 既存の子テーマ `wp-themes/themes/cocoon-child/`（スキン jitsuwa を含む）は凍結する（更新しない）
+- 1〜10章は子テーマ前提の内容のまま。テーマ tantei-jitsuwa のルールは、制作を始めるときにこのファイルへ追記・書き換えする
+
 ## 1. 目的と前提
 
 - モックを元に、Cocoon の子テーマを作る
