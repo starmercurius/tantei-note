@@ -16,7 +16,7 @@
    * ブロックエディターは使わず、Cocoon設定／ショートコード（[new_list] [navi_list] [box_menu]）／
    * クラシックエディターの「スタイル」（白抜きボックス・案内ボックス）／ウィジェット、
    * テキストモードで貼るHTML＋追加CSS だけで作れる部品に限定しています。
-   * 実装手順・貼り付け用HTML・追加CSSは top2/cocoon-memo.md（トップ）と top2/cocoon-memo-article.md（記事）にまとめています。
+   * 実装手順・貼り付け用HTML・追加CSSは cocoon-memo.md（トップ）と cocoon-memo-article.md（記事）にまとめています。
    */
   :root {
     /* Cocoon「サイトキーカラー」に設定する色 */
@@ -96,7 +96,7 @@
   /* ========== アピールエリア（Cocoon：アピールエリア設定） ========== */
   .appeal {
     position: relative; color: #fff; text-align: center;
-    background: url("../images/case-012.jpg") center 40% / cover no-repeat, #2b2230;
+    background: url("images/case-012.jpg") center 40% / cover no-repeat, #2b2230;
   }
   .appeal::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,12,22,.55), rgba(40,12,22,.72)); }
   .appeal-in { position: relative; padding: 76px 20px 84px; }
@@ -144,7 +144,7 @@
   .ph-letter  { background: linear-gradient(10deg, #f2ebdd 0 45%, transparent 45%), linear-gradient(170deg, #957f69 0%, #554a40 100%); }
   .ph-tea     { background: radial-gradient(circle at 45% 55%, #c58b5b 0 9%, #f2e9db 9% 13%, transparent 13%), linear-gradient(150deg, #ece3d4, #ae9d88); }
   .ph-search  { background: radial-gradient(circle at 40% 45%, transparent 0 14%, rgba(255,255,255,.75) 14% 17%, transparent 17%), linear-gradient(45deg, transparent 58%, rgba(255,255,255,.75) 58% 61%, transparent 61%), linear-gradient(150deg, #4f7aa6, #23405f); }
-  .ph-012     { background: url("../images/case-012.jpg") center / cover no-repeat; }
+  .ph-012     { background: url("images/case-012.jpg") center / cover no-repeat; }
   .ph-sample02 { background: url("images/sample-02.jpg") center / cover no-repeat; } /* サンプル記事02の画像 */
 
   /* ========== コンテンツ（Cocoon：2カラム・右サイドバー） ========== */
@@ -360,7 +360,7 @@
   @media (max-width: 600px) { .entry-title { font-size: 21px; } }
   .entry-date { display: flex; gap: 14px; font-size: 12.5px; color: #888; margin-bottom: 18px; flex-wrap: wrap; }
   .entry-date i { margin-right: 4px; }
-  .eyecatch { position: relative; margin: 0 0 6px; border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 9; background: url("../images/case-012.jpg") center / cover no-repeat; }
+  .eyecatch { position: relative; margin: 0 0 6px; border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 9; background: url("images/case-012.jpg") center / cover no-repeat; }
   .eyecatch-caption { font-size: 11.5px; color: #999; text-align: right; margin: 0 0 24px; }
 
   /* 本文 */
@@ -536,7 +536,7 @@
   .side-sister .m { font-size: 20px; font-weight: 700; letter-spacing: .1em; margin: 2px 0 10px; }
   .side-sister .go { display: inline-block; background: #fff; color: var(--key); font-weight: 700; font-size: 12.5px; padding: 6px 18px; border-radius: 30px; }
 
-  /* アイキャッチ：サンプル記事02の画像（top2/images/sample-02.jpg） */
+  /* アイキャッチ：サンプル記事02の画像（images/sample-02.jpg） */
   .eyecatch.im-sample02 { background: url("images/sample-02.jpg") center / cover no-repeat; }
 </style>
 </head>
@@ -905,7 +905,7 @@
 
       <nav class="pager" data-cocoon="ページ送りナビ（設定のみ）">
         <a href="tantei-note-sample.html" class="prev"><span class="thumb"><span class="img ph-station"></span></span><span><small>&lt; 前の記事</small>「出張が増えた妻」――週末の"研修"の正体と、離婚・親権の行方</span></a>
-        <a href="tantei-note-sample.html" class="next"><span class="thumb"><span class="img ph-phone"></span></span><span><small>次の記事 &gt;</small>マッチングアプリで知り合った相手との浮気。調査2日で判明した二重生活</span></a>
+        <a href="tantei-note-sample-03.html" class="next"><span class="thumb"><span class="img ph-phone"></span></span><span><small>次の記事 &gt;</small>CASE 03｜毎週水曜日に帰宅が遅い夫。調査で判明した意外な真実</span></a>
       </nav>
 
       <section data-cocoon="関連記事（設定のみ・縦型カード3列）">

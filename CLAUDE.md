@@ -7,7 +7,8 @@
 - これまでの流れ
   1. 2026-11 下旬: 静的HTMLでトップ（top1）と記事ページのサンプルを作成
   2. 2026-12 上旬: WordPress + Cocoon（クラシックエディター）前提のトップ（top2）・記事ページ、配色違い（top3）を追加
-  3. 現在: モック作成済み。モックの修正は今後も続く。テーマ担当が top2 を元に、このメディア専用の独自テーマ（tantei-jitsuwa、親テーマなし）を作っている（2026-12-11 に Cocoon 子テーマから方針変更。子テーマに戻る可能性もあるため、モックは引き続き Cocoon で再現できる形で作る）
+  3. 2026-12-11: top2 を採用。top1・top3 を削除し、top2 をルートへ移動
+  4. 現在: モック作成済み。モックの修正は今後も続く。テーマ担当が top2 を元に、このメディア専用の独自テーマ（tantei-jitsuwa、親テーマなし）を作っている（2026-12-11 に Cocoon 子テーマから方針変更。子テーマに戻る可能性もあるため、モックは引き続き Cocoon で再現できる形で作る）
 - 公開: mainブランチから GitHub Pages で公開（加えて `.github/workflows/ftp-deploy.yml` により main への push で FTP デプロイも動く）
 
 ## 運用方式（Fork運用）
@@ -23,23 +24,23 @@
 ```
 /
 ├── CLAUDE.md
-├── docs/site-mock.md         デザインの詳細（パターン・構成・共通方針・更新履歴）
-├── index.html                top1（トップページのモック）
-├── tantei-note-sample.html   記事ページの共通サンプル
-├── images/                   共通画像（top2/・top3/ からも ../images/ で参照）
-├── top2/                     top2（Cocoon版トップ）。記事ページのCocoon版・実装メモ・ロゴ画像を含む
-├── top3/                     top3（top2の配色違い。削除予定）。実装メモを含む
-└── .github/workflows/        FTPデプロイ用ワークフロー
+├── docs/site-mock.md             デザインの詳細（構成・共通方針・更新履歴）
+├── index.html                    トップページ（Cocoon版。旧 top2）
+├── tantei-note-sample.html       記事ページ（サンプル01）
+├── tantei-note-sample-02.html    記事ページ（サンプル02）
+├── tantei-note-sample-03.html    記事ページ（サンプル03）
+├── cocoon-memo.md                実装メモ（トップ）
+├── cocoon-memo-article.md        実装メモ（記事）
+├── images/                       画像（ロゴ・アイキャッチなど）
+└── .github/workflows/            FTPデプロイ用ワークフロー
 ```
 
-- `top2/` `top3/` は単体では完結しない（ルートの `images/` や `tantei-note-sample.html` を参照している）。詳細は docs/site-mock.md
 - `wp-themes/` と `docs/themes.md` はこのリポジトリには存在しない
 
 ## パターンの呼び名
 
-- **top1** = ルートの `index.html`、**top2** = `top2/`、**top3** = `top3/`（削除予定）
-- 依頼は「topNのモックを元に〜」の形で来ることを前提とする
-- ルートの `tantei-note-sample.html` は特定のパターンではなく、記事ページの共通サンプルとして扱う
+- ルート（旧 top2）が採用版。旧 top1・top3 は 2026-12-11 に削除済み
+- 新しいパターンを作る場合は、フォルダを分けて追加する
 
 ## 役割の判定
 
@@ -53,7 +54,7 @@
 
 | 役割 | 編集してよい | 編集しない |
 |---|---|---|
-| モック担当 | `index.html`、`tantei-note-sample.html`、`images/`、`top2/` などのパターンフォルダ、`docs/site-mock.md`、`CLAUDE.md` | `wp-themes/` やテーマファイル（このリポジトリに作らない） |
+| モック担当 | ルートのHTML（`index.html`、`tantei-note-sample*.html`）、実装メモ（`cocoon-memo*.md`）、`images/`、新しく追加するパターンフォルダ、`docs/site-mock.md`、`CLAUDE.md` | `wp-themes/` やテーマファイル（このリポジトリに作らない） |
 | テーマ担当（自分のFork） | `wp-themes/`、`docs/themes.md` | 左記のモック関連ファイル、`docs/site-mock.md`、`CLAUDE.md`（参照のみ） |
 
 - テーマ担当は、モックの不足や矛盾を見つけても修正せず、モック担当に報告する
