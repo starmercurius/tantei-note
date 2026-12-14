@@ -1,0 +1,28 @@
+/* ========== 検索欄（searchform.php） ========== */
+.search-box {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+
+  /* input の outline を消しているので、フォーカス中は枠の色で示す（モックにない指定） */
+  &:focus-within { border-color: var(--key); }
+
+  button {
+    border: none;
+    background: var(--key);
+    color: #fff;
+    width: 44px;
+    cursor: pointer;
+  }
+}

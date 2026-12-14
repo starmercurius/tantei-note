@@ -1,0 +1,36 @@
+/* ========== 基本 ========== */
+* { box-sizing: border-box; }
+
+/* スマホでの横スクロール防止：はみ出した要素があってもページ全体が横に動かないようにする
+   （overflow-x: hidden は position: sticky を壊すため body は clip を使用） */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+
+a { color: var(--sub); }
+
+/* height: auto はモックにない指定。WordPress が img に付ける height 属性で縦に伸びるのを防ぐ */
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  @media (max-width: 600px) { padding: 0 16px; }
+}

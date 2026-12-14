@@ -1,0 +1,24 @@
+/* ========== コンテンツ（2カラム・右サイドバー） ========== */
+.content { padding: 28px 0 64px; }
+
+.content-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+
+  @media (max-width: 1023px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.main {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 36px 32px 44px;
+  min-width: 0;
+
+  @media (max-width: 600px) {
+    padding: 24px 16px 32px;
+    border-radius: 0;
+    margin: 0 -16px;
+  }
+}

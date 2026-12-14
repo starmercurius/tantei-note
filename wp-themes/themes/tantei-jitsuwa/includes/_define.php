@@ -1,0 +1,16 @@
+<?php
+/**
+ * サイト内で使う定数
+ *
+ * @package tantei-jitsuwa
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+// 姉妹サイト「探偵の窓口」の URL.
+define( 'TJTW_MADO_URL', 'https://tantei-mado.jp/' );
+
+// 運営会社名。仮の値なので、公開前に正式な会社名に置き換える.
+define( 'TJTW_COMPANY_NAME', '株式会社○○' );

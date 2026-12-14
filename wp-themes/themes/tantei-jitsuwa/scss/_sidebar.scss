@@ -1,0 +1,29 @@
+/* ========== サイドバーの枠 ========== */
+.sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+
+  /* iOS Safari でウィジェットが画面幅を超えて広がるのを防ぐ */
+  > * { min-width: 0; }
+}
+
+.widget {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 20px 18px;
+}
+
+.widget-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--key);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  i { color: var(--key); font-size: 14px; }
+}
