@@ -46,7 +46,7 @@
 
 1. GitHub でこの Fork を開き、ブランチを **`theme`** に切り替える（`main` にはテーマがない）
 2. 「Code」→「Download ZIP」でダウンロードし、展開する
-3. 中の `wp-themes/themes/tantei-jitsuwa/` だけを `wp-content/themes/` に置く（ローカルはコピー、本番は FTP でアップロード）
+3. 中の `wp-themes/themes/tantei-jitsuwa/` だけを `wp-content/themes/` に置く（ローカルはコピー、本番は FTP でアップロード。`prepros.config` と `.gitignore` はアップロードしない）
 4. 初回は、外観 > テーマ で有効化し、7章の設定をする
 
 ## 2. 命名規則【決定】
@@ -67,6 +67,8 @@
 tantei-jitsuwa/
 ├── style.scss                 テーマのヘッダー情報と、scss/ の読み込み
 ├── style.css                  style.scss から Prepros で出力（直接編集しない）
+├── prepros.config             Prepros の設定（本番にはアップロードしない）
+├── .gitignore                 ソースマップ（*.map）を Git の対象から外す
 ├── functions.php              サイト全体の短い処理、includes/_imports.php の読み込み
 ├── functions-adminscreen.php  管理画面の挙動に関わる処理
 ├── functions-plugins.php      特定のプラグインの挙動に関わる処理
@@ -190,6 +192,15 @@ Prepros（7.26.0）の設定:
 | Use Node Sass | オフ（同梱の Dart Sass 1.70.0 を使う。node-sass では `@use` が使えない） |
 | `style.scss` の出力先 | 同じ階層の `style.css` |
 | 出力形式 | 圧縮なし（Expanded） |
+| Autoprefixer | オン（`-ms-grid` などの古いブラウザー向けの記述が自動で付く） |
+| Source Map | オン（開発者ツールで元の SCSS の行を確認するため） |
+
+Prepros が作るファイルの扱い:
+
+| ファイル | Git | 本番へのアップロード |
+|---|---|---|
+| `prepros.config` | コミットする（別の PC でも同じ設定でコンパイルするため） | しない |
+| `style.css.map` などの `*.map` | コミットしない（テーマフォルダの `.gitignore` で除外） | しない |
 
 ### CSS・JS の書き方【決定】
 
@@ -310,6 +321,7 @@ Prepros（7.26.0）の設定:
 - `functions.php`、`functions-adminscreen.php`、`functions-plugins.php`
 - `includes/_imports.php`、`includes/_define.php`
 - `header.php`、`footer.php`、仮の `index.php`（タイトルと本文だけ）
+- `searchform.php`（検索欄のパネルで使う。サイドバーの検索でも使う）
 - `js/`：スマホのメニューと検索欄のパネルの開閉（3章）
 - `images/logo.png`（ルートの `images/` からコピー）
 
@@ -360,6 +372,7 @@ Prepros（7.26.0）の設定:
 
 | 日付 | 決定 |
 |---|---|
+| 2026-12-14 | `prepros.config` はコミットし、ソースマップ（`*.map`）は `.gitignore` で除外する。Prepros の Autoprefixer と Source Map はオン（5章）。段階1で作るものに `searchform.php` を追加（8章） |
 | 2026-12-14 | 段階1で作るもの（8章）、スマホのメニューとボタンの動き（3章）、CSS の移植方法と画像の置き方（5章）、メニュー3か所と「人探し」への統一（7章）を決定 |
 | 2026-12-14 | ディレクトリ構造・ファイル構成、PHP を書く場所の分け方を決定（3章）。CSS は SCSS で書き、Prepros で `style.css` 1つに出力する。JS はビルドしない（5章） |
 | 2026-12-14 | 先にディレクトリ構造・ファイル構成の希望を反映してベースを作り、未決事項はそのあとで決める |

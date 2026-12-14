@@ -1,0 +1,20 @@
+/* ========== 色・フォント（モックの :root と同じ） ========== */
+:root {
+  /* キーカラー */
+  --key: #9c1c38;
+  --key-dark: #6f1427;
+  --key-soft: #fbf1f3;
+  /* サブカラー（ラベル・リンク） */
+  --sub: #2d78c0;
+  --sub-soft: #eef5fc;
+  /* 姉妹サイト「探偵の窓口」への導線ボタン */
+  --cta: #e4473c;
+  --cta-shadow: #a2302a;
+  --text: #333333;
+  --text-soft: #666666;
+  --bg: #f4f4f2;
+  --card: #ffffff;
+  --line: #e2e2e2;
+  --footer: #2c2a2e;
+  --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}

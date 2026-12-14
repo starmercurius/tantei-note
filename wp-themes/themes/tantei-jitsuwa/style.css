@@ -1,0 +1,556 @@
+
+/*!
+Theme Name: Tantei Jitsuwa
+Description: 「探偵実話 ― 実録・調査事例集」専用の独自テーマ（親テーマなし）
+Version: 0.1.0
+Requires at least: 7.1
+Requires PHP: 8.3
+Update URI: false
+Text Domain: tantei-jitsuwa
+*/
+/* ========== 色・フォント（モックの :root と同じ） ========== */
+:root {
+  /* キーカラー */
+  --key: #9c1c38;
+  --key-dark: #6f1427;
+  --key-soft: #fbf1f3;
+  /* サブカラー（ラベル・リンク） */
+  --sub: #2d78c0;
+  --sub-soft: #eef5fc;
+  /* 姉妹サイト「探偵の窓口」への導線ボタン */
+  --cta: #e4473c;
+  --cta-shadow: #a2302a;
+  --text: #333333;
+  --text-soft: #666666;
+  --bg: #f4f4f2;
+  --card: #ffffff;
+  --line: #e2e2e2;
+  --footer: #2c2a2e;
+  --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+/* ========== 基本 ========== */
+* {
+  box-sizing: border-box;
+}
+
+/* スマホでの横スクロール防止：はみ出した要素があってもページ全体が横に動かないようにする
+   （overflow-x: hidden は position: sticky を壊すため body は clip を使用） */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--sub);
+}
+
+/* height: auto はモックにない指定。WordPress が img に付ける height 属性で縦に伸びるのを防ぐ */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+@media (max-width: 600px) {
+  .wrap {
+    padding: 0 16px;
+  }
+}
+
+/* ========== コンテンツ（2カラム・右サイドバー） ========== */
+.content {
+  padding: 28px 0 64px;
+}
+
+.content-in {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 1fr) 28px 300px;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 1023px) {
+  .content-in {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.main {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 36px 32px 44px;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .main {
+    padding: 24px 16px 32px;
+    border-radius: 0;
+    margin: 0 -16px;
+  }
+}
+
+/* ========== 通知エリア ========== */
+.notice-area {
+  display: block;
+  background: var(--key);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13.5px;
+  padding: 8px 16px;
+  line-height: 1.6;
+}
+.notice-area:hover {
+  background: var(--key-dark);
+}
+.notice-area i {
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+/* ========== ヘッダー ========== */
+.header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 20;
+}
+
+.header-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 76px;
+}
+@media (max-width: 1023px) {
+  .header-in {
+    justify-content: center;
+    min-height: 60px;
+    position: relative;
+  }
+}
+
+.logo {
+  text-decoration: none;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  display: block;
+  height: 38px;
+  width: auto;
+}
+@media (max-width: 1023px) {
+  .logo-img {
+    height: 30px;
+  }
+}
+
+/* モックは nav の直下に a を並べている。テーマでは wp_nav_menu() の ul / li が入る */
+@media (max-width: 1023px) {
+  .navi {
+    display: none;
+  }
+}
+.navi ul {
+  display: flex;
+  align-items: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.navi li {
+  display: flex;
+}
+.navi a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 14px;
+  line-height: 1.4;
+  border-radius: 6px;
+  /* メニューの「説明」欄（英字） */
+}
+.navi a small {
+  font-size: 10px;
+  color: #999;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.navi a:hover {
+  background: var(--key-soft);
+  color: var(--key);
+}
+
+.menu-btn {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .menu-btn {
+    display: -ms-grid;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: none;
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+  }
+}
+
+/* ========== スマホのメニュー・検索のパネル（モックにない部品） ==========
+   dialog 要素。開閉は js/panels.js */
+.panel {
+  position: fixed;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: #fff;
+  color: var(--text);
+}
+.panel::-ms-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+.panel::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* パネルを開いている間は、後ろのページをスクロールさせない */
+html:has(.panel[open]) {
+  overflow: hidden;
+}
+
+.panel-close {
+  display: -ms-grid;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ---------- メニュー：左から出す ---------- */
+.menu-panel {
+  inset: 0 auto 0 0;
+  width: min(80vw, 320px);
+  height: 100%;
+  overflow-y: auto;
+  -ms-scroll-chaining: none;
+      overscroll-behavior: contain;
+  /* パネルの外側を押したときだけ閉じるため、中身でパネル全体を埋める */
+}
+.menu-panel[open] {
+  animation: menu-panel-in 0.25s ease-out;
+}
+.menu-panel .panel-in {
+  min-height: 100%;
+  padding: 8px 4px 24px;
+}
+.menu-panel ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0 12px;
+}
+.menu-panel li {
+  border-bottom: 1px solid var(--line);
+}
+.menu-panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 4px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.menu-panel a small {
+  font-size: 10px;
+  font-weight: 400;
+  color: #999;
+  letter-spacing: 0.08em;
+}
+.menu-panel a:hover {
+  color: var(--key);
+}
+
+@keyframes menu-panel-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+/* ---------- 検索：画面の上に出す（キーボードに隠れないようにするため） ---------- */
+.search-panel {
+  inset: 0 0 auto 0;
+  width: 100%;
+  /* 16px 未満だと iOS Safari が入力時に画面を拡大する */
+}
+.search-panel .panel-in {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 4px 12px 16px;
+}
+.search-panel .search-box {
+  flex: 1;
+  min-width: 0;
+}
+.search-panel .search-box input {
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel[open] {
+    animation: none;
+  }
+}
+/* ========== 検索欄（searchform.php） ========== */
+.search-box {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  /* input の outline を消しているので、フォーカス中は枠の色で示す（モックにない指定） */
+}
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.search-box:focus-within {
+  border-color: var(--key);
+}
+.search-box button {
+  border: none;
+  background: var(--key);
+  color: #fff;
+  width: 44px;
+  cursor: pointer;
+}
+
+/* ========== サイドバーの枠 ========== */
+.sidebar {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+  /* iOS Safari でウィジェットが画面幅を超えて広がるのを防ぐ */
+}
+.sidebar > * {
+  min-width: 0;
+}
+
+.widget {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 20px 18px;
+}
+
+.widget-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--key);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.widget-title i {
+  color: var(--key);
+  font-size: 14px;
+}
+
+/* ========== フッター ========== */
+.footer {
+  background: var(--footer);
+  color: #c8c4c9;
+  font-size: 13.5px;
+  padding: 48px 0 24px;
+  border-top: 4px solid var(--key);
+}
+.footer .f-logo {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.footer h4 {
+  color: #fff;
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+.footer p {
+  margin: 0;
+}
+.footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  line-height: 2.1;
+}
+.footer a {
+  color: #c8c4c9;
+  text-decoration: none;
+}
+.footer a:hover {
+  color: #fff;
+}
+
+.footer-widgets {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 1.3fr 32px 1fr 32px 1fr;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 32px;
+}
+@media (max-width: 760px) {
+  .footer-widgets {
+    -ms-grid-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-widgets > div:first-child {
+    grid-column: 1/-1;
+  }
+}
+
+.copy {
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.9;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #9a969c;
+}
+
+/* ========== トップへ戻る ========== */
+.go-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 46px;
+  height: 46px;
+  border-radius: 6px;
+  background: var(--key);
+  color: #fff;
+  display: -ms-grid;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  opacity: 0.9;
+  z-index: 30;
+}
+@media (max-width: 1023px) {
+  .go-top {
+    display: none;
+  }
+}
+
+/* ========== モバイルフッターメニュー ========== */
+.mobile-menu {
+  display: none;
+  /* パネルを開く「メニュー」「検索」は button（モックはすべて a） */
+}
+@media (max-width: 1023px) {
+  .mobile-menu {
+    display: -ms-grid;
+    display: grid;
+    -ms-grid-columns: (1fr)[5];
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    height: 56px;
+  }
+}
+.mobile-menu a,
+.mobile-menu button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  color: #555;
+  font-size: 10px;
+}
+.mobile-menu a i,
+.mobile-menu button i {
+  font-size: 17px;
+  color: var(--key);
+}
+.mobile-menu button {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 56px;
+  }
+}
+/*# sourceMappingURL=style.css.map */

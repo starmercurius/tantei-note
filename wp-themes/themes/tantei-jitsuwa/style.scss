@@ -1,0 +1,20 @@
+/*!
+Theme Name: Tantei Jitsuwa
+Description: 「探偵実話 ― 実録・調査事例集」専用の独自テーマ（親テーマなし）
+Version: 0.1.0
+Requires at least: 7.1
+Requires PHP: 8.3
+Update URI: false
+Text Domain: tantei-jitsuwa
+*/
+
+// スタイルは scss/ の部品ごとのファイルに書く（ここには書かない）
+@use "scss/variables";
+@use "scss/base";
+@use "scss/layout";
+@use "scss/header";
+@use "scss/panels";
+@use "scss/search";
+@use "scss/sidebar";
+@use "scss/footer";
+@use "scss/mobile-menu";
