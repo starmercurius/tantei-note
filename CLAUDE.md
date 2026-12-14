@@ -29,6 +29,7 @@
 ├── tantei-note-sample.html       記事ページ（サンプル01）
 ├── tantei-note-sample-02.html    記事ページ（サンプル02）
 ├── tantei-note-sample-03.html    記事ページ（サンプル03）
+├── tantei-note-sample-04.html    記事ページ（サンプル04）
 ├── cocoon-memo.md                実装メモ（トップ）
 ├── cocoon-memo-article.md        実装メモ（記事）
 ├── images/                       画像（ロゴ・アイキャッチなど）
