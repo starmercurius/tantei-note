@@ -59,30 +59,58 @@
 | PHP の定数・クラス | `TJTW_` で始める |
 | CSS/JS のハンドル名 | `tjtw-` で始める |
 
-## 3. ファイル構成とテンプレートの対応【案】
+## 3. ファイル構成とテンプレートの対応
 
-> ディレクトリ構造・ファイル構成には依頼者の希望がある。**ベースを作り始める前に希望を聞き、この章と5章を書き換える**。下の構成は、それまでの仮の案。
+### ファイル構成【決定】
 
 ```
 tantei-jitsuwa/
-├── style.css             テーマのヘッダー情報（Template: は書かない）
-├── functions.php         inc/ の読み込みだけ
+├── style.scss                 テーマのヘッダー情報と、scss/ の読み込み
+├── style.css                  style.scss から Prepros で出力（直接編集しない）
+├── functions.php              サイト全体の短い処理、includes/_imports.php の読み込み
+├── functions-adminscreen.php  管理画面の挙動に関わる処理
+├── functions-plugins.php      特定のプラグインの挙動に関わる処理
 ├── screenshot.png
-├── index.php             どのテンプレートにも当てはまらないときの表示（必須）
-├── front-page.php        トップ
-├── single.php            記事
-├── page.php              固定ページ
-├── archive.php           カテゴリーなどの一覧
-├── search.php            検索結果
+├── index.php                  どのテンプレートにも当てはまらないときの表示（必須）
+├── front-page.php             トップ
+├── single.php                 記事
+├── page.php                   固定ページ
+├── archive.php                カテゴリーなどの一覧
+├── search.php                 検索結果
 ├── 404.php
 ├── header.php / footer.php / sidebar.php / searchform.php
-├── template-parts/       くり返し使う部品（カード、窓口導線など）
-├── inc/                  機能ごとの PHP（初期設定、CSS/JS の読み込み、目次、パンくずなど）
-└── assets/
-    ├── css/  js/  images/
+├── includes/
+│   ├── _imports.php           PHP ファイルの読み込みをまとめる
+│   ├── _define.php            定数
+│   └── toc.php、breadcrumb.php など（機能ごと）
+├── template-parts/
+│   ├── cards/                 記事1件分の表示
+│   ├── loops/                 記事を取得してくり返し、cards/ の部品を呼ぶ
+│   └── sections/              ページ内のひとまとまり（アピールエリア、シェアなど）
+├── scss/                      _variables.scss、_header.scss など（部品ごと）
+├── css/                       エディター用 CSS、将来分割した CSS
+├── js/
+└── images/
 ```
 
-### モックの部品との対応
+- `assets/` フォルダは使わない。`css/`・`js/`・`images/` はテーマ直下に置く
+- 個々のファイル名（`toc.php`、`_header.scss` など）は例。必要になったものだけを作る
+
+### PHP の書く場所【決定】
+
+| 処理 | 書く場所 |
+|---|---|
+| サイト全体の基本的な挙動に関わり、行数が少ないもの | `functions.php` |
+| 管理画面の挙動に関わるもの | `functions-adminscreen.php` |
+| 特定のプラグインの挙動に関わるもの | `functions-plugins.php` |
+| 1つの機能として行数が多いもの、複数のオリジナル関数を使うもの | `includes/` に機能ごとのファイルを作る |
+| サイト内で使う定数 | `includes/_define.php` |
+
+- `functions.php` の先頭で `includes/_imports.php` を読み込む
+- `_imports.php` は、最初に `_define.php` を読み込む（どのファイルでも定数を使えるようにするため）。続けて `functions-adminscreen.php`・`functions-plugins.php` と、`includes/` 内のファイルを読み込む
+- `_imports.php` で読み込むのは主に `includes/` 内のファイルだが、それ以外のファイルを読み込んでもよい
+
+### モックの部品との対応【案】
 
 | モックの部品 | 作る場所 | 中身の出どころ |
 |---|---|---|
@@ -90,14 +118,14 @@ tantei-jitsuwa/
 | ヘッダー `.header`、ナビ `.navi` | `header.php` | メニュー。英字（HOME など）はメニュー項目の「説明」 |
 | アピールエリア `.appeal` | `front-page.php` | 【未決】U5 |
 | おすすめカード `.rec-cards` | `front-page.php` | 調査の種類4カテゴリー。件数はカテゴリーの投稿数。画像は【未決】U6 |
-| 新着の事例 `.entry-cards` | `front-page.php`＋カード部品 | 事例の新着6件（コラムは含めない） |
+| 新着の事例 `.entry-cards` | `front-page.php`＋`template-parts/loops/`・`cards/` | 事例の新着6件（コラムは含めない） |
 | 編集部のおすすめ `.navi-cards` | `front-page.php` | 事例2件。選び方は【未決】U7 |
 | お役立ちコラム `.column-list` | `front-page.php` | コラム5件。副題は抜粋 |
 | このサイトについて・掲載ポリシー・窓口導線・FAQ | `front-page.php` で `the_content()` | フロントページに指定した固定ページの本文 |
-| パンくず `.breadcrumb` | `inc/`＋`single.php` など | 自動 |
+| パンくず `.breadcrumb` | `includes/`＋`single.php` など | 自動 |
 | 記事の見出し部（カテゴリー・タイトル・投稿日・更新日・アイキャッチ） | `single.php` | 投稿の標準項目。キャプション「※画像はイメージです」を必ず出す |
-| 目次 `.toc` | `inc/` | 本文の h2 から自動で作る（6章） |
-| 記事の下部（カテゴリー・シェア・編集した人・ページ送り・関連記事） | `single.php`＋部品 | 自動。関連記事は3件 |
+| 目次 `.toc` | `includes/` | 本文の h2 から自動で作る（6章） |
+| 記事の下部（カテゴリー・シェア・編集した人・ページ送り・関連記事） | `single.php`＋`template-parts/` | 自動。関連記事は3件 |
 | サイドバー `.sidebar` | `sidebar.php` | トップと記事で内容が違う（7章） |
 | フッター `.footer` | `footer.php` | メニュー2つ＋運営表記 |
 | トップへ戻る `.go-top`、モバイルフッターメニュー `.mobile-menu` | `footer.php` | 固定の5項目（メニュー・ホーム・検索・トップ・サイドバー） |
@@ -130,28 +158,46 @@ tantei-jitsuwa/
 - カードの表示は、抜粋を最初の「｜」で分けて作る。前半を太字の結末ラベルにし、新着のカードでは後半も出す。関連記事・編集部のおすすめでは前半だけを出す。「｜」がない抜粋は、全体をそのまま出す
 - この方法なら、モックにある表示にカスタムフィールドは要らない。結末や費用での絞り込み・並べ替えが必要になったら、ACF を検討する（【未決】U2）
 
-## 5. CSS・JS・画像・アイコン【案】
+## 5. CSS・JS・画像・アイコン
 
-### CSS・JS
+### SCSS とコンパイル【決定】
+
+- CSS は SCSS で書き、`style.css` 1つにまとめて出力する。運用の状況によって、いくつかに分ける可能性もある（分けたものは `css/` に出力する）
+- `style.scss` には、テーマのヘッダー情報と `scss/` の読み込みだけを書く。スタイルは `scss/` の部品ごとのファイルに書く
+- ヘッダー情報は `/*! … */` の形で書く（圧縮して出力しても消えないようにするため）。親テーマがないので `Template:` は書かない
+- 読み込みには `@use` を使う（`@import` は Sass で非推奨のため使わない）
+- コンパイルは依頼者が Prepros で行う。Claude は SCSS だけを編集し、`style.css` は直接編集しない
+- コンパイル後の `style.css` もコミットする（GitHub の ZIP をそのまま設置するため）。コミットの前に、SCSS の変更が `style.css` に反映されているか確認し、反映されていなければ依頼者に伝える
+
+Prepros（7.26.0）の設定:
+
+| 項目 | 設定 |
+|---|---|
+| Use Node Sass | オフ（同梱の Dart Sass 1.70.0 を使う。node-sass では `@use` が使えない） |
+| `style.scss` の出力先 | 同じ階層の `style.css` |
+| 出力形式 | 圧縮なし（Expanded） |
+
+### CSS・JS の書き方【案】
 
 - モックの `<style>` から移植する。クラス名はモックのまま使う（モックの更新を取り込むときに差分を追いやすくするため）
-- 色・フォントは、モックの `:root` の変数（`--key` `--sub` `--cta` など）をそのまま使い、色の値を直接書かない
+- 【決定】色は、モックの `:root` の CSS 変数（`--key` `--sub` `--cta` など）をそのまま使い、値を直接書かない。SCSS の変数には置き換えない
+- フォントも、モックの `:root` に変数があればそれを使う
 - モックの CSS は `index.html` と記事ページで共通部分が重複している。テーマでは共通部分を1つにまとめる
 - 移植するのは使われている CSS だけ（例：記事ページの `.box-menu` は HTML で使われていないので移植しない）
 - 画面幅の切り替えはモックに合わせる。主な区切りは 1023px（1カラムになる）と 600px（スマホ）
 - CSS/JS は `wp_enqueue_style()`・`wp_enqueue_script()` で読み込み、テンプレートに直接書かない
-- JS はライブラリーなしで書く（モバイルメニューの開閉、URL のコピーなど）。JS が動かなくても本文は読めるようにする
+- 【決定】JS は素の JavaScript で書き、ビルドしない。ライブラリーは使わない（モバイルメニューの開閉、URL のコピーなど）。JS が動かなくても本文は読めるようにする
 - エディターの表示用 CSS は `add_editor_style()` で読み込む
 
-### 画像
+### 画像【案】
 
-- テーマが直接使う画像だけを `assets/images/` にコピーする。パスは `get_theme_file_uri()` で組み立てる
+- テーマが直接使う画像だけを `images/` にコピーする。パスは `get_theme_file_uri()` で組み立てる
   - 採用版では `logo.png`（ヘッダーロゴ）と `case-012.jpg`（アピールエリアの背景）
 - 記事のアイキャッチは、テーマに入れずメディアにアップロードする（`sample-02.jpg`・`sample-03.jpg`。`case-012.jpg` も記事01のアイキャッチとしては同じ扱い）
 - ルートの `images/` はモック担当の管理物。移動・変更しない
 - 事例の画像には「※イメージ」「※画像はイメージです」の表記を必ず付ける
 
-### アイコン・フォント
+### アイコン・フォント【案】
 
 - アイコンは Font Awesome 6.5.2、フォントは Noto Sans JP（400・500・700）。モックと同じ
 - 読み込み方（CDN か、テーマに同梱するか）は【未決】U8
@@ -231,14 +277,13 @@ tantei-jitsuwa/
 
 1段階ごとに作業ブランチ `theme-〇〇` を作り、Fork 内の `theme` 宛てに PR を出す（`docs/themes.md` 3章）。
 
-1. 土台：`style.css`、`functions.php`、ヘッダー、フッター、共通 CSS
+1. 土台：`style.scss`、`functions.php`、`includes/`、ヘッダー、フッター、共通 CSS
 2. 記事ページ：`single.php`、本文部品、目次、記事の下部
 3. トップ：`front-page.php`、カード部品
 4. サイドバー
 5. その他のページ：一覧、検索結果、404、固定ページ（デザインが決まってから）
 6. 仕上げ：全ページの確認、本番用の値への置き換え
 
-- 段階1の前に、ディレクトリ構造・ファイル構成の希望を依頼者に確認する（3章）
 - 【未決】は、ベース（段階1）ができたあとに決める。各段階の前に、その段階に関わるものを依頼者に確認する
 
 ### 実装のルール
@@ -283,6 +328,7 @@ tantei-jitsuwa/
 
 | 日付 | 決定 |
 |---|---|
+| 2026-12-14 | ディレクトリ構造・ファイル構成、PHP を書く場所の分け方を決定（3章）。CSS は SCSS で書き、Prepros で `style.css` 1つに出力する。JS はビルドしない（5章） |
 | 2026-12-14 | 先にディレクトリ構造・ファイル構成の希望を反映してベースを作り、未決事項はそのあとで決める |
 | 2026-12-14 | 独自テーマ専用のドキュメント（このファイル）を `wp-themes/docs/` に作る |
 | 2026-12-11 | カスタム投稿タイプ・タクソノミーは、ACF ではなく WordPress の関数で登録する |
