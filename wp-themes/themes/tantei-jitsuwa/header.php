@@ -23,7 +23,7 @@
 	<div class="wrap header-in">
 		<button type="button" class="menu-btn" aria-label="メニュー" aria-haspopup="dialog" data-open-panel="menu-panel"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo">
-			<img src="<?php echo esc_url( get_theme_file_uri( 'images/logo.png' ) ); ?>" alt="探偵実話" class="logo-img" width="182" height="38">
+			<img src="<?php echo esc_url( get_theme_file_uri( 'images/logo.png' ) ); ?>" alt="探偵実話" class="logo-img" width="196" height="41">
 		</a>
 		<?php
 		wp_nav_menu(
