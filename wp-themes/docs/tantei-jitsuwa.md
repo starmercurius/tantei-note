@@ -46,7 +46,7 @@
 
 1. GitHub でこの Fork を開き、ブランチを **`theme`** に切り替える（`main` にはテーマがない）
 2. 「Code」→「Download ZIP」でダウンロードし、展開する
-3. 中の `wp-themes/themes/tantei-jitsuwa/` だけを `wp-content/themes/` に置く（ローカルはコピー、本番は FTP でアップロード。`prepros.config` と `.gitignore` はアップロードしない）
+3. 中の `wp-themes/themes/tantei-jitsuwa/` だけを `wp-content/themes/` に置く（ローカルはコピー、本番は FTP でアップロード。`.gitignore` はアップロードしない）
 4. 初回は、外観 > テーマ で有効化し、7章の設定をする
 
 ## 2. 命名規則【決定】
@@ -67,8 +67,8 @@
 tantei-jitsuwa/
 ├── style.scss                 テーマのヘッダー情報と、scss/ の読み込み
 ├── style.css                  style.scss から Prepros で出力（直接編集しない）
-├── prepros.config             Prepros の設定（本番にはアップロードしない）
-├── .gitignore                 ソースマップ（*.map）を Git の対象から外す
+├── prepros.config             Prepros の設定（ローカルのみ。Git・本番には入れない）
+├── .gitignore                 prepros.config とソースマップ（*.map）を Git の対象から外す
 ├── functions.php              サイト全体の短い処理、includes/_imports.php の読み込み
 ├── functions-adminscreen.php  管理画面の挙動に関わる処理
 ├── functions-plugins.php      特定のプラグインの挙動に関わる処理
@@ -199,7 +199,7 @@ Prepros が作るファイルの扱い:
 
 | ファイル | Git | 本番へのアップロード |
 |---|---|---|
-| `prepros.config` | コミットする（別の PC でも同じ設定でコンパイルするため） | しない |
+| `prepros.config` | コミットしない（テーマフォルダの `.gitignore` で除外。作業者が1人で、コンパイルに関係ない差分が出やすいため。設定の内容は上の表で管理する。別の PC や別の作業者と共有が必要になったら追跡に戻す） | しない |
 | `style.css.map` などの `*.map` | コミットしない（テーマフォルダの `.gitignore` で除外） | しない |
 
 ### CSS・JS の書き方【決定】
@@ -372,6 +372,7 @@ Prepros が作るファイルの扱い:
 
 | 日付 | 決定 |
 |---|---|
+| 2026-12-15 | `prepros.config` の追跡をやめ、テーマフォルダの `.gitignore` で除外する（作業者が1人で共有の必要がなく、コンパイルに関係ない差分が出やすいため。必要になったら追跡に戻す）（5章） |
 | 2026-12-14 | `prepros.config` はコミットし、ソースマップ（`*.map`）は `.gitignore` で除外する。Prepros の Autoprefixer と Source Map はオン（5章）。段階1で作るものに `searchform.php` を追加（8章） |
 | 2026-12-14 | 段階1で作るもの（8章）、スマホのメニューとボタンの動き（3章）、CSS の移植方法と画像の置き方（5章）、メニュー3か所と「人探し」への統一（7章）を決定 |
 | 2026-12-14 | ディレクトリ構造・ファイル構成、PHP を書く場所の分け方を決定（3章）。CSS は SCSS で書き、Prepros で `style.css` 1つに出力する。JS はビルドしない（5章） |
