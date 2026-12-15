@@ -71,7 +71,7 @@
   .logo-text { display: flex; flex-direction: column; line-height: 1.25; }
   .logo-text .name { font-size: 24px; font-weight: 700; letter-spacing: .08em; color: var(--key); }
   .logo-text .tagline { font-size: 11.5px; color: var(--text-soft); letter-spacing: .08em; }
-  .logo-img { display: block; height: 38px; width: auto; }
+  .logo-img { display: block; height: 41px; width: auto; }
   .navi { display: flex; align-items: stretch; }
   .navi a {
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none;
@@ -86,7 +86,7 @@
     .logo-mark { width: 32px; height: 32px; font-size: 15px; }
     .logo-text .name { font-size: 20px; }
     .logo-text .tagline { font-size: 10.5px; }
-    .logo-img { height: 30px; }
+    .logo-img { height: 32px; }
     .menu-btn {
       display: grid; place-items: center; position: absolute; left: 4px; top: 50%; transform: translateY(-50%);
       width: 44px; height: 44px; border: none; background: none; color: var(--text); font-size: 20px;
@@ -153,7 +153,7 @@
   .content-in { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
   @media (max-width: 1023px) { .content-in { grid-template-columns: minmax(0, 1fr); } }
   .main { background: var(--card); border-radius: 8px; padding: 36px 32px 44px; min-width: 0; }
-  @media (max-width: 600px) { .main { padding: 24px 16px 32px; border-radius: 0; margin: 0 -16px; } }
+  @media (max-width: 600px) { .main { padding: 24px 12px 32px; border-radius: 0; margin: 0 -16px; } } /* スマホは左右の余白を狭めて本文を読みやすく */
 
   /* 見出し（追加CSSで装飾） */
   .main h2 {
@@ -537,6 +537,19 @@
   .side-sister .m { font-size: 20px; font-weight: 700; letter-spacing: .1em; margin: 2px 0 10px; }
   .side-sister .go { display: inline-block; background: #fff; color: var(--key); font-weight: 700; font-size: 12.5px; padding: 6px 18px; border-radius: 30px; }
 
+  /* 本文の文字サイズ：スマホ（600px以下）だけ大きくする（PCは変更なし。行間は変えない） */
+  @media (max-width: 600px) {
+    .entry-content { font-size: 17px; }
+    .entry-content .speech-balloon,
+    .entry-content .check-list li,
+    .entry-content .step-list li { font-size: 16px; }
+    .entry-content .case-summary table,
+    .entry-content .toc { font-size: 15.5px; }
+    .entry-content .person-boxes ul,
+    .entry-content .sticky { font-size: 15px; }
+  }
+
+
 
   /* アイキャッチ：サンプル記事03は仮の画像（CSSグラデーション。画像を用意したら差し替え） */
   .eyecatch.im-sample03 { background: url("images/sample-03.jpg") center / cover no-repeat; }
@@ -552,7 +565,7 @@
   <div class="wrap header-in">
     <button class="menu-btn" aria-label="メニュー"><i class="fa-solid fa-bars"></i></button>
     <a href="./" class="logo">
-      <img src="images/logo.png" alt="探偵実話" class="logo-img" width="182" height="38">
+      <img src="images/logo.png" alt="探偵実話" class="logo-img" width="196" height="41">
     </a>
     <nav class="navi">
       <a href="./">ホーム<small>HOME</small></a>
@@ -600,7 +613,7 @@
 
           <div class="case-summary" data-cocoon="表＋追加CSS（記事テンプレート）">
             <table>
-              <tr><th>ご依頼者</th><td>35歳・女性（会社員）</td></tr>
+              <tr><th>依頼者</th><td>35歳・女性（会社員）</td></tr>
               <tr><th>調査対象</th><td>夫</td></tr>
               <tr><th>調査内容</th><td>浮気調査（水曜日の退勤後の行動調査）</td></tr>
               <tr><th>調査期間</th><td>2日間（水曜日×2回）</td></tr>

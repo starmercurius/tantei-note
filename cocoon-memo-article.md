@@ -85,7 +85,7 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 
 <div class="case-summary">
 <table>
-<tr><th>ご依頼者</th><td></td></tr>
+<tr><th>依頼者</th><td></td></tr>
 <tr><th>調査対象</th><td></td></tr>
 <tr><th>調査内容</th><td></td></tr>
 <tr><th>調査期間</th><td></td></tr>
@@ -239,7 +239,22 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 .article .step-list li:last-child::after { display: none; }
 .article .step-list strong { display: block; }
 .article .step-list .when { display: inline-block; font-size: 11.5px; font-weight: 700; color: #9c1c38; background: #fbf1f3; padding: 0 8px; border-radius: 3px; }
+
+/* ===== スマホ（600px以下）だけ本文を大きく・左右の余白を狭く（PC・行間は変更なし） ===== */
+@media (max-width: 600px) {
+  .main { padding-left: 12px; padding-right: 12px; }
+  .article { font-size: 17px; }
+  .article .speech-balloon,
+  .article .check-list li,
+  .article .step-list li { font-size: 16px; }
+  .article .case-summary table,
+  .article .toc { font-size: 15.5px; }
+  .article .person-boxes ul,
+  .article .sticky { font-size: 15px; }
+}
 ```
+
+スマホの本文サイズは、Cocoon設定 > 全体 の「モバイルサイトフォント」（サイズ）で 17px にしてもよい。その場合は上の `.article { font-size: 17px; }` は不要。
 
 クラス名 `.article` `.blank-box` `.bb-point` `.sticky` `.memo-box` は Cocoon の標準のものを想定しています。バージョンによって違う場合があるので、実装するときに開発者ツールで確認してください。
 タブボックスのアイコン（`\f0eb`：電球）は、Cocoonが読み込むFont Awesomeのバージョンで表示が変わることがあります。

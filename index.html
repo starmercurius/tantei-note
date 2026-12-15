@@ -71,7 +71,7 @@
   .logo-text { display: flex; flex-direction: column; line-height: 1.25; }
   .logo-text .name { font-size: 24px; font-weight: 700; letter-spacing: .08em; color: var(--key); }
   .logo-text .tagline { font-size: 11.5px; color: var(--text-soft); letter-spacing: .08em; }
-  .logo-img { display: block; height: 38px; width: auto; }
+  .logo-img { display: block; height: 41px; width: auto; }
   .navi { display: flex; align-items: stretch; }
   .navi a {
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none;
@@ -86,7 +86,7 @@
     .logo-mark { width: 32px; height: 32px; font-size: 15px; }
     .logo-text .name { font-size: 20px; }
     .logo-text .tagline { font-size: 10.5px; }
-    .logo-img { height: 30px; }
+    .logo-img { height: 32px; }
     .menu-btn {
       display: grid; place-items: center; position: absolute; left: 4px; top: 50%; transform: translateY(-50%);
       width: 44px; height: 44px; border: none; background: none; color: var(--text); font-size: 20px;
@@ -117,21 +117,25 @@
     .appeal-message { font-size: 14px; }
   }
 
-  /* ========== おすすめカード（Cocoon：おすすめカード設定「タイトル重ね」） ========== */
+  /* ========== 調査の種類から探す（Cocoon：コンテンツ上部ウィジェット「カスタムHTML」＋追加CSS） ========== */
   .recommended { padding: 28px 0 0; }
-  .rec-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .rec-card {
-    position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden;
-    text-decoration: none; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  .cat-band { display: flex; align-items: stretch; background: var(--card); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .cat-band-title { display: flex; align-items: center; justify-content: center; background: var(--key); color: #fff; font-weight: 700; font-size: 13.5px; padding: 0 22px; white-space: nowrap; margin: 0; }
+  .cat-band-list { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; }
+  .cat-band-list li { border-left: 1px solid #eee; }
+  .cat-band-list li:first-child { border-left: none; }
+  .cat-band-list a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%; padding: 18px 8px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 15px; transition: background .2s, color .2s; }
+  .cat-band-list a:hover { background: var(--key-soft); color: var(--key); }
+  .cat-band-list .cnt { font-size: 11px; font-weight: 700; color: var(--key); background: var(--key-soft); border-radius: 20px; padding: 0 8px; line-height: 1.7; }
+  @media (max-width: 834px) {
+    .cat-band { flex-direction: column; }
+    .cat-band-title { padding: 8px 14px; }
+    .cat-band-list { grid-template-columns: 1fr 1fr; }
+    .cat-band-list li { border-left: none; border-top: 1px solid #eee; }
+    .cat-band-list li:nth-child(even) { border-left: 1px solid #eee; }
+    .cat-band-list a { justify-content: space-between; padding: 14px; font-size: 14px; }
   }
-  .rec-card .img { position: absolute; inset: 0; transition: transform .4s; }
-  .rec-card:hover .img { transform: scale(1.06); }
-  .rec-card .label {
-    position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; font-weight: 700; font-size: 14.5px; line-height: 1.4;
-    background: linear-gradient(transparent, rgba(0,0,0,.65));
-  }
-  .rec-card .label small { display: block; font-size: 11px; font-weight: 400; opacity: .9; }
-  @media (max-width: 834px) { .rec-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+  @media (max-width: 380px) { .cat-band-list a { padding: 14px 8px 14px 10px; font-size: 13px; gap: 4px; } } /* 小さいスマホで「浮気・不倫調査」が折り返さないように */
 
   /* ---------- アイキャッチ画像のダミー（実装時は画像に置き換え） ---------- */
   .ph-office  { background: radial-gradient(circle at 70% 30%, #f3c97a 0 6%, transparent 22%), linear-gradient(160deg, #3b4a70 0%, #222b45 60%, #151b2e 100%); }
@@ -356,7 +360,7 @@
   <div class="wrap header-in">
     <button class="menu-btn" aria-label="メニュー"><i class="fa-solid fa-bars"></i></button>
     <a href="./" class="logo">
-      <img src="images/logo.png" alt="探偵実話" class="logo-img" width="182" height="38">
+      <img src="images/logo.png" alt="探偵実話" class="logo-img" width="196" height="41">
     </a>
     <nav class="navi">
       <a href="./">ホーム<small>HOME</small></a>
@@ -382,15 +386,18 @@
   <span class="appeal-note">※画像はイメージです</span>
 </section>
 
-<!-- ==================== おすすめカード ==================== -->
+<!-- ==================== 調査の種類から探す ==================== -->
 <section class="recommended">
   <div class="wrap">
-    <div class="rec-cards" data-cocoon="おすすめカード（メニュー＋設定）">
-      <a href="tantei-note-sample.html" class="rec-card"><div class="img ph-office"></div><span class="label"><small>32件の事例</small>浮気・不倫調査</span></a>
-      <a href="tantei-note-sample.html" class="rec-card"><div class="img ph-gym"></div><span class="label"><small>16件の事例</small>素行調査</span></a>
-      <a href="tantei-note-sample.html" class="rec-card"><div class="img ph-ring"></div><span class="label"><small>7件の事例</small>結婚前調査</span></a>
-      <a href="tantei-note-sample.html" class="rec-card"><div class="img ph-search"></div><span class="label"><small>9件の事例</small>人探し</span></a>
-    </div>
+    <nav class="cat-band" data-cocoon="コンテンツ上部ウィジェット（カスタムHTML）＋追加CSS">
+      <p class="cat-band-title">調査の種類から探す</p>
+      <ul class="cat-band-list">
+        <li><a href="tantei-note-sample.html">浮気・不倫調査<span class="cnt">32</span></a></li>
+        <li><a href="tantei-note-sample.html">素行調査<span class="cnt">16</span></a></li>
+        <li><a href="tantei-note-sample.html">結婚前調査<span class="cnt">7</span></a></li>
+        <li><a href="tantei-note-sample.html">人探し<span class="cnt">9</span></a></li>
+      </ul>
+    </nav>
   </div>
 </section>
 

@@ -51,16 +51,34 @@
 |---|---|---|
 | 全体 | Cocoon設定 > 全体 | サイトキーカラー `#9c1c38`、サイトフォント「Noto Sans JP」、サイト背景色 `#f4f4f2` |
 | 通知エリア | Cocoon設定 > 通知 | メッセージ「探偵選びに迷ったら、姉妹サイト『探偵の窓口』で…」、リンク先 tantei-mado.jp、色はキーカラー |
-| ヘッダー | Cocoon設定 > ヘッダー | レイアウト「トップメニュー」、背景色は白。ロゴ画像は `images/logo.png`（表示の高さ PC 38px／スマホ 30px） |
+| ヘッダー | Cocoon設定 > ヘッダー | レイアウト「トップメニュー」、背景色は白。ロゴ画像は `images/logo.png`（表示の高さ PC 41px／スマホ 32px） |
 | グローバルナビ | 外観 > メニュー | 各メニュー項目の「説明」に英語（HOME / AFFAIR …）を入れると、小さな英字が下に出る |
 | アピールエリア | Cocoon設定 > アピールエリア | 表示：フロントページのみ。背景画像（モックは `images/case-012.jpg`）、タイトル、メッセージ、ボタン（白・リンク先 `#new`） |
-| おすすめカード | Cocoon設定 > おすすめカード | 調査の種類4カテゴリーで専用メニューを作る。スタイルは「タイトル重ね」 |
+| 調査の種類から探す | 外観 > ウィジェット「コンテンツ上部」 | おすすめカードは使わない（Cocoon設定 > おすすめカードは「表示しない」）。代わりに「カスタムHTML」ウィジェットを置き、表示はフロントページのみ（ウィジェットの表示設定）。HTMLは下の「調査の種類から探す（カスタムHTML）」、見た目は6の追加CSS |
 | カラム | Cocoon設定 > 全体 | 2カラム・右サイドバー |
 | インデックス | Cocoon設定 > インデックス | カードタイプ「縦型カード2列」（`[new_list]` の見た目にも反映） |
 | フロントページ | 設定 > 表示設定 | 「固定ページ」を選び、下の4で作るページを指定 |
 | モバイル | Cocoon設定 > モバイル | フッターモバイルボタン：メニュー／ホーム／検索／トップ／サイドバー |
 | トップへ戻る | Cocoon設定 > ボタン | 「トップへ戻るボタン」表示、色はキーカラー |
 | フッター | Cocoon設定 > フッター | 背景色 `#2c2a2e`。ウィジェット3列（下部の横並びフッターメニューは使わない） |
+
+### 調査の種類から探す（カスタムHTML）
+
+画像を使わない、テキストだけの帯。件数（`cnt`）は自動では変わらないので、記事が増えたら手で書き換える（件数が不要なら `<span class="cnt">…</span>` ごと消してよい）。リンク先は各カテゴリーページのURLにする。
+
+```html
+<nav class="cat-band">
+  <p class="cat-band-title">調査の種類から探す</p>
+  <ul class="cat-band-list">
+    <li><a href="/category/uwaki/">浮気・不倫調査<span class="cnt">32</span></a></li>
+    <li><a href="/category/sokou/">素行調査<span class="cnt">16</span></a></li>
+    <li><a href="/category/kekkon/">結婚前調査<span class="cnt">7</span></a></li>
+    <li><a href="/category/hitosagashi/">人探し<span class="cnt">9</span></a></li>
+  </ul>
+</nav>
+```
+
+（`/category/…/` は仮のURL。実際のカテゴリーのスラッグに合わせる）
 
 ---
 
@@ -69,7 +87,6 @@
 | メニュー名 | 中身 | 使う場所 |
 |---|---|---|
 | グローバルメニュー | ホーム／浮気・不倫調査／素行調査／結婚前調査／人探し／このサイトについて | ヘッダー |
-| おすすめカード | 調査の種類4カテゴリー（浮気・不倫調査／素行調査／結婚前調査／人探し） | おすすめカード（ラベルは「32件の事例」＋カテゴリー名） |
 | おすすめ事例 | 編集部が選んだ事例記事2本 | `[navi_list]` |
 | お役立ちコラム | コラム記事5本＋一覧へのリンク | 記事ページのサイドバー（ナビメニュー） |
 | 調査の種類（フッター） | 浮気・不倫調査／素行調査／結婚前調査／人探し | フッターウィジェット2列目 |
@@ -226,6 +243,25 @@
 }
 .faq details p::before { content: "A"; left: 0; top: 13px; background: #2d78c0; }
 
+/* ===== 調査の種類から探す（コンテンツ上部のカスタムHTML） ===== */
+.cat-band { display: flex; align-items: stretch; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); margin: 0 0 28px; }
+.cat-band-title { display: flex; align-items: center; justify-content: center; background: #9c1c38; color: #fff; font-weight: 700; font-size: 13.5px; padding: 0 22px; white-space: nowrap; margin: 0; }
+.cat-band-list { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; }
+.cat-band-list li { border-left: 1px solid #eee; margin: 0; }
+.cat-band-list li:first-child { border-left: none; }
+.cat-band-list a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%; padding: 18px 8px; text-decoration: none; color: #333; font-weight: 700; font-size: 15px; transition: background .2s, color .2s; }
+.cat-band-list a:hover { background: #fbf1f3; color: #9c1c38; }
+.cat-band-list .cnt { font-size: 11px; font-weight: 700; color: #9c1c38; background: #fbf1f3; border-radius: 20px; padding: 0 8px; line-height: 1.7; }
+@media (max-width: 834px) {
+  .cat-band { flex-direction: column; }
+  .cat-band-title { padding: 8px 14px; }
+  .cat-band-list { grid-template-columns: 1fr 1fr; }
+  .cat-band-list li { border-left: none; border-top: 1px solid #eee; }
+  .cat-band-list li:nth-child(even) { border-left: 1px solid #eee; }
+  .cat-band-list a { justify-content: space-between; padding: 14px; font-size: 14px; }
+}
+@media (max-width: 380px) { .cat-band-list a { padding: 14px 8px 14px 10px; font-size: 13px; gap: 4px; } }
+
 /* ===== カード・ウィジェットの角丸 ===== */
 .main, .sidebar .widget { border-radius: 8px; }
 ```
@@ -249,5 +285,4 @@
 
 - ロゴ画像（作成済み：`images/logo.png`、574×120 の透過PNG）
 - アピールエリアの背景画像（1枚、横 1920px 程度）
-- おすすめカード用の画像 4枚（調査の種類ごと）
 - 「探偵の窓口」バナー画像（サイドバー用、幅 300px 程度）
