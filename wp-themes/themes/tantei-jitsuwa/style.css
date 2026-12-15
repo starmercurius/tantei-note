@@ -163,12 +163,12 @@ img {
 
 .logo-img {
   display: block;
-  height: 38px;
+  height: 41px;
   width: auto;
 }
 @media (max-width: 1023px) {
   .logo-img {
-    height: 30px;
+    height: 32px;
   }
 }
 
