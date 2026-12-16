@@ -17,3 +17,6 @@ require_once get_theme_file_path( 'functions-plugins.php' );
 
 require_once __DIR__ . '/categories.php';
 require_once __DIR__ . '/cards.php';
+require_once __DIR__ . '/breadcrumb.php';
+require_once __DIR__ . '/toc.php';
+require_once __DIR__ . '/related.php';

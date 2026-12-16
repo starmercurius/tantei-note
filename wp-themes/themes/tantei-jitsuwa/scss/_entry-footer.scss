@@ -1,0 +1,131 @@
+/* ========== 記事の下部 ========== */
+
+/* ---------- カテゴリー ---------- */
+.entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 36px 0 24px;
+
+  a { font-size: 12.5px; text-decoration: none; color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 10px; }
+  .cat { background: var(--key); border-color: var(--key); color: #fff; }
+}
+
+/* ---------- シェア ---------- */
+.share { margin: 0 0 32px; }
+.share-title { text-align: center; font-size: 13px; color: #777; margin-bottom: 8px; }
+
+.share-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+
+  /* 「コピー」は button（モックはすべて a） */
+  a,
+  button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: inherit;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  i, b { font-size: 15px; }
+
+  /* スマホではアイコンだけにする（読み上げ用に、文字は見えない形で残す） */
+  @media (max-width: 600px) {
+    span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+
+  .x { color: #111; }
+  .fb { color: #1877f2; }
+  .hb { color: #00a4de; }
+  .ln { color: #06c755; }
+  .cp { color: #666; }
+}
+
+/* ---------- この記事を編集した人 ---------- */
+.author-box {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  margin: 0 0 32px;
+
+  .avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--key-soft);
+    color: var(--key);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+  }
+
+  .label { font-size: 11.5px; color: #999; }
+  .name { font-weight: 700; margin-bottom: 4px; }
+  p { font-size: 13px; color: var(--text-soft); margin: 0; line-height: 1.75; }
+}
+
+/* ---------- 前後の記事 ---------- */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 40px;
+
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+
+  a {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.55;
+
+    &:hover { border-color: var(--key); }
+  }
+
+  .next {
+    grid-column: -2; /* 「前の記事」がないときも右側に置く */
+    grid-template-columns: minmax(0, 1fr) 80px;
+    text-align: right;
+
+    .thumb { order: 2; }
+  }
+
+  .thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; }
+
+  .img {
+    position: absolute;
+    inset: 0;
+    background: var(--line); /* アイキャッチがないとき */
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  small { display: block; color: #999; font-size: 11px; }
+}
+
+/* ---------- あわせて読みたい事例（カードは _cards.scss） ---------- */
+.related-title { font-size: 19px; margin: 0 0 18px; padding-bottom: 8px; border-bottom: 2px solid var(--key); }

@@ -51,6 +51,18 @@
   }
 }
 
+/* ---------- あわせて読みたい事例（記事の下。3列） ---------- */
+.related-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+
+  @media (max-width: 760px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 420px) { grid-template-columns: minmax(0, 1fr); }
+
+  .entry-card .title { font-size: 14px; margin: 10px 0 4px; }
+}
+
 /* アイキャッチ左上のカテゴリー */
 .cat-label {
   position: absolute;
