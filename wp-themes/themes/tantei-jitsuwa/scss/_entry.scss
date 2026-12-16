@@ -1,0 +1,76 @@
+/* ========== 記事：見出し部 ========== */
+.entry-cats {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+
+  a { background: var(--key); color: #fff; font-size: 11.5px; text-decoration: none; padding: 2px 10px; border-radius: 3px; }
+}
+
+.entry-title {
+  font-size: 26px;
+  line-height: 1.55;
+  margin: 0 0 12px;
+  letter-spacing: .02em;
+
+  @media (max-width: 600px) { font-size: 21px; }
+}
+
+.entry-date {
+  display: flex;
+  gap: 14px;
+  font-size: 12.5px;
+  color: #888;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+
+  i { margin-right: 4px; }
+}
+
+/* モックは背景画像。テーマではアイキャッチの img が中に入る */
+.eyecatch {
+  margin: 0 0 6px;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.eyecatch-caption { font-size: 11.5px; color: #999; text-align: right; margin: 0 0 24px; }
+
+/* ========== 記事：本文 ========== */
+.entry-content {
+  font-size: 16px;
+  line-height: 1.9;
+
+  /* スマホだけ文字を大きくする（部品ごとの文字サイズは _entry-parts.scss・_toc.scss） */
+  @media (max-width: 600px) { font-size: 17px; }
+
+  p { margin: 0 0 1.3em; }
+  ul, ol { padding-left: 1.4em; margin: 0 0 1.4em; }
+  li { margin-bottom: .3em; }
+
+  .note { font-size: 12.5px; color: var(--text-soft); line-height: 1.8; }
+
+  /* h2 は _heading.scss（トップと共通） */
+  h3 {
+    font-size: 17.5px;
+    margin: 36px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+    position: relative;
+    line-height: 1.5;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 64px;
+      height: 2px;
+      background: var(--key);
+    }
+  }
+}

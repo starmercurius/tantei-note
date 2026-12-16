@@ -1,0 +1,38 @@
+/* ========== 目次 ==========
+   モックは隠しチェックボックスで開閉する。テーマでは、キーボードでも開けるように details 要素を使う */
+.toc {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fafafa;
+  padding: 18px 24px 16px;
+  margin: 0 0 40px;
+  font-size: 14.5px;
+
+  @media (max-width: 600px) { font-size: 15.5px; }
+
+  ol { margin: 0; padding-left: 1.5em; }
+  li { margin: 4px 0; }
+
+  a {
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover { color: var(--key); text-decoration: underline; }
+  }
+
+  &[open] .toc-title::after { content: "[非表示]"; }
+}
+
+.toc-title {
+  display: block;
+  list-style: none;
+  text-align: center;
+  font-weight: 700;
+  cursor: pointer;
+
+  &::-webkit-details-marker { display: none; }
+  &::after { content: "[表示]"; font-weight: 400; font-size: 12px; margin-left: 6px; color: var(--sub); }
+  &:hover::after { color: var(--key); }
+}
+
+.toc-content { margin-top: 8px; }

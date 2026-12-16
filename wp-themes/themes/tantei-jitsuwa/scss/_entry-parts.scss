@@ -1,0 +1,319 @@
+/* ========== 記事の本文の部品（本文に HTML で書く。ひな形は wp-themes/docs/article-template.md） ========== */
+
+/* ---------- 赤マーカー ---------- */
+.marker-under-red { background: linear-gradient(transparent 60%, #f8d3db 60%); font-weight: 700; }
+
+/* ---------- 補足情報 ---------- */
+.memo-box {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 10px;
+  background: #f6f6f4;
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.8;
+  margin: 0 0 24px;
+
+  &::before {
+    content: "\f249";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 400;
+    font-size: 18px;
+    color: #999;
+    line-height: 1.4;
+  }
+
+  p { margin: 0; }
+}
+
+/* ---------- 事例の概要 ---------- */
+.case-summary {
+  position: relative;
+  border: 2px solid var(--key);
+  border-radius: 8px;
+  padding: 26px 18px 16px;
+  margin: 0 0 32px;
+
+  &::before {
+    content: "この事例の概要";
+    position: absolute;
+    top: -14px;
+    left: 16px;
+    background: var(--key);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 14px;
+    border-radius: 4px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { padding: 9px 10px; border-bottom: 1px dashed var(--line); text-align: left; vertical-align: top; }
+  tr:last-child th, tr:last-child td { border-bottom: none; }
+  th { width: 7.5em; color: var(--key); font-weight: 700; white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    padding: 24px 12px 10px;
+
+    table { font-size: 15.5px; }
+    th, td { display: block; width: auto; border: none; padding: 0 4px; }
+    th { padding-top: 10px; font-size: 12.5px; }
+    td { padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+  }
+}
+
+/* ---------- 依頼者・調査対象 ---------- */
+.person-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 0 0 24px;
+
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+
+  > div { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px 6px; }
+  .who { font-weight: 700; font-size: 15px; margin: 0 0 6px; color: var(--key); }
+
+  ul {
+    font-size: 14px;
+    margin: 0 0 8px;
+
+    @media (max-width: 600px) { font-size: 15px; }
+  }
+}
+
+/* ---------- チェックリスト（トップより項目の間を広げ、区切り線を付ける） ---------- */
+.entry-content .check-list {
+  padding: 0;
+
+  li {
+    padding: 8px 4px 8px 30px;
+    margin: 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 15px;
+
+    @media (max-width: 600px) { font-size: 16px; }
+
+    &::before { left: 6px; top: 8px; }
+  }
+}
+
+/* ---------- 吹き出し（sbp-l：左・依頼者、sbp-r：右・調査員） ---------- */
+.speech-wrap {
+  display: flex;
+  gap: 16px;
+  margin: 26px 0;
+  align-items: flex-start;
+
+  @media (max-width: 600px) { gap: 12px; }
+
+  &.sbp-r { flex-direction: row-reverse; }
+
+  /* 調査員の経歴の注記 */
+  &.sbp-r + .note { text-align: right; }
+}
+
+.speech-person {
+  width: 72px;
+  flex-shrink: 0;
+  text-align: center;
+
+  @media (max-width: 600px) { width: 56px; }
+}
+
+.speech-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 4px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  border: 1px solid var(--line);
+
+  @media (max-width: 600px) { width: 52px; height: 52px; font-size: 21px; }
+
+  &.client { background: #fdf2f4; color: #c76a7d; }
+  &.detective { background: #eef3f9; color: #4a6c94; }
+
+  /* エディターをビジュアルに切り替えると、中の空の i 要素が消える。そのときも同じアイコンを出す */
+  &:empty::before { font-family: "Font Awesome 6 Free"; font-weight: 900; line-height: 1; }
+  &.client:empty::before { content: "\f007"; }
+  &.detective:empty::before { content: "\f508"; }
+}
+
+.speech-name { font-size: 11px; color: #777; line-height: 1.4; }
+
+.speech-balloon {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 15px;
+
+  @media (max-width: 600px) { font-size: 16px; }
+
+  p { margin: 0 0 .6em; }
+  p:last-child { margin: 0; }
+
+  /* 三角：before が枠線、after が塗り */
+  &::before,
+  &::after { content: ""; position: absolute; top: 22px; border-style: solid; }
+}
+
+.sbp-l .speech-balloon {
+  &::before { left: -11px; border-width: 8px 11px 8px 0; border-color: transparent #ddd transparent transparent; }
+  &::after { left: -9px; border-width: 8px 11px 8px 0; border-color: transparent #fff transparent transparent; }
+}
+
+.sbp-r .speech-balloon {
+  background: #f3f7fb;
+  border-color: #cfdcea;
+
+  &::before { right: -11px; border-width: 8px 0 8px 11px; border-color: transparent transparent transparent #cfdcea; }
+  &::after { right: -9px; border-width: 8px 0 8px 11px; border-color: transparent transparent transparent #f3f7fb; }
+}
+
+/* ---------- タブボックス（ラベルは data-label に書く） ---------- */
+.blank-box.bb-tab {
+  border-color: var(--sub);
+  border-radius: 0 8px 8px 8px;
+  padding: 18px 20px 10px;
+  margin: 52px 0 26px;
+
+  &::before {
+    position: absolute;
+    top: -30px;
+    left: -2px;
+    height: 30px;
+    padding: 0 14px;
+    line-height: 30px;
+    background: var(--sub);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 6px 6px 0 0;
+  }
+
+  ul, p { margin-bottom: 8px; }
+}
+
+.blank-box.bb-point::before {
+  content: "\f0eb  " attr(data-label);
+  font-family: "Font Awesome 6 Free", var(--font);
+  font-weight: 900;
+}
+
+/* ---------- 見積もりの表（スマホでは .scrollable-table の中で横スクロール） ---------- */
+.scrollable-table { overflow-x: auto; margin: 0 0 10px; }
+
+.entry-content table.std {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 500px;
+
+  th, td { border: 1px solid #ddd; padding: 9px 12px; text-align: left; vertical-align: top; line-height: 1.7; }
+  thead th { background: #f4f4f4; font-weight: 700; }
+  tbody tr:nth-child(even) td { background: #fafafa; }
+  td.num { text-align: right; white-space: nowrap; }
+  tr.total td { background: var(--key-soft); font-weight: 700; }
+  tr.total td.num { color: var(--key); font-size: 16px; }
+}
+
+/* ---------- 付箋風ボックス（この日の成果） ---------- */
+.entry-content .sticky {
+  border-left: 6px solid var(--key);
+  background: #fafafa;
+  padding: 12px 16px;
+  font-size: 14px;
+  margin: 0 0 30px;
+  border-radius: 0 6px 6px 0;
+
+  @media (max-width: 600px) { font-size: 15px; }
+
+  b { color: var(--key); }
+}
+
+/* ---------- 数字で見る調査結果 ---------- */
+.stat-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 30px;
+
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+
+  > div {
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--key);
+    border-radius: 6px;
+    text-align: center;
+    padding: 14px 10px 12px;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  b { display: block; font-size: 28px; color: var(--key); line-height: 1.3; }
+  b small { font-size: 14px; }
+}
+
+/* ---------- その後の経過（番号付きステップ） ---------- */
+.entry-content .step-list {
+  counter-reset: s;
+  list-style: none;
+  padding: 0;
+
+  li {
+    counter-increment: s;
+    position: relative;
+    padding: 0 0 22px 54px;
+    margin: 0;
+    font-size: 15px;
+
+    @media (max-width: 600px) { font-size: 16px; }
+
+    &::before {
+      content: counter(s);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--key);
+      color: #fff;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    &::after { content: ""; position: absolute; left: 17px; top: 40px; bottom: 4px; width: 2px; background: var(--line); }
+    &:last-child::after { display: none; }
+  }
+
+  strong { display: block; }
+
+  .when {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--key);
+    background: var(--key-soft);
+    padding: 0 8px;
+    border-radius: 3px;
+    margin-bottom: 2px;
+  }
+}
+
+/* ---------- 探偵の窓口への導線（基本は _sister-cta.scss。本文の p の余白を打ち消す） ---------- */
+.entry-content .sister-cta {
+  p { margin: 0 0 6px; max-width: none; }
+  .micro-copy { margin: 18px 0 8px; }
+}

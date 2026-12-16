@@ -90,6 +90,19 @@ function tjtw_enqueue_assets() {
 			'in_footer' => true,
 		)
 	);
+
+	if ( is_singular( 'post' ) ) {
+		wp_enqueue_script(
+			'tjtw-share',
+			get_theme_file_uri( 'js/share.js' ),
+			array(),
+			tjtw_asset_version( 'js/share.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'tjtw_enqueue_assets' );
 

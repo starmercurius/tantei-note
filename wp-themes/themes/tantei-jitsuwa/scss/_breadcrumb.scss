@@ -1,0 +1,20 @@
+/* ========== パンくず ========== */
+.breadcrumb {
+  font-size: 12px;
+  color: #888;
+  margin: 0 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  align-items: center;
+
+  a {
+    color: #888;
+    text-decoration: none;
+
+    &:hover { color: var(--key); }
+  }
+
+  i { font-size: 10px; color: #bbb; }
+  .fa-house { font-size: 11px; color: var(--key); margin-right: 2px; }
+}
