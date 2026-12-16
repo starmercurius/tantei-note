@@ -1,8 +1,7 @@
 /* ========== サイドバーの枠 ========== */
 .sidebar {
-  display: flex;
-  flex-direction: column;
-  align-self: stretch; /* モックにない指定。サイドバーをメインと同じ高さにして、最後のバナーの追従を効かせる */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   min-width: 0;
 

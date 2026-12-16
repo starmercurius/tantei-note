@@ -34,12 +34,10 @@ $tjtw_types = tjtw_get_case_types();
 		</div>
 	<?php endif; ?>
 
-	<div class="widget-sticky">
-		<a href="<?php echo esc_url( TJTW_MADO_URL ); ?>" class="sister-banner">
-			<div class="s">どの探偵社がいいか迷ったら</div>
-			<div class="m"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>探偵の窓口</div>
-			<div class="chips"><span>相談無料</span><span>匿名OK</span><span>優良探偵のみ</span></div>
-			<span class="go">探偵社の紹介を受ける</span>
-		</a>
-	</div>
+	<a href="<?php echo esc_url( TJTW_MADO_URL ); ?>" class="sister-banner">
+		<div class="s">どの探偵社がいいか迷ったら</div>
+		<div class="m"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>探偵の窓口</div>
+		<div class="chips"><span>相談無料</span><span>匿名OK</span><span>優良探偵のみ</span></div>
+		<span class="go">探偵社の紹介を受ける</span>
+	</a>
 </aside>
