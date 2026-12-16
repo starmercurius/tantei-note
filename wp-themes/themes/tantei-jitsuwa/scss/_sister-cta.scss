@@ -1,0 +1,33 @@
+/* ========== 探偵の窓口への導線 ========== */
+.sister-cta {
+  margin-top: 36px;
+  border-radius: 10px;
+  background: #fff7f5;
+  border: 1px solid #f3cfc9;
+  padding: 28px 28px 30px;
+  text-align: center;
+
+  @media (max-width: 600px) { padding: 22px 16px 26px; }
+
+  p { font-size: 14.5px; margin: 0 auto 6px; max-width: 34em; }
+  .head { font-size: 19px; font-weight: 700; margin: 0 0 8px; color: var(--text); }
+  .disclose { font-size: 12px; color: var(--text-soft); }
+}
+
+.micro-copy { font-size: 13px; font-weight: 700; color: var(--cta); margin: 18px 0 8px; }
+
+.btn-cta {
+  display: inline-block;
+  width: min(100%, 420px);
+  background: var(--cta);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 5px 0 var(--cta-shadow);
+  transition: transform .15s, box-shadow .15s;
+
+  &:hover { transform: translateY(3px); box-shadow: 0 2px 0 var(--cta-shadow); }
+}

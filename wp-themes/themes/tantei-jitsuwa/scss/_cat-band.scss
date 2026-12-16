@@ -1,0 +1,82 @@
+/* ========== 調査の種類から探す ========== */
+.recommended { padding: 28px 0 0; }
+
+.cat-band {
+  display: flex;
+  align-items: stretch;
+  background: var(--card);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+
+  @media (max-width: 834px) { flex-direction: column; }
+}
+
+.cat-band-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--key);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 0 22px;
+  white-space: nowrap;
+  margin: 0;
+
+  @media (max-width: 834px) { padding: 8px 14px; }
+}
+
+.cat-band-list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @media (max-width: 834px) { grid-template-columns: 1fr 1fr; }
+
+  li {
+    border-left: 1px solid #eee;
+
+    &:first-child { border-left: none; }
+
+    @media (max-width: 834px) {
+      border-left: none;
+      border-top: 1px solid #eee;
+
+      &:nth-child(even) { border-left: 1px solid #eee; }
+    }
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 100%;
+    padding: 18px 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 15px;
+    transition: background .2s, color .2s;
+
+    &:hover { background: var(--key-soft); color: var(--key); }
+
+    @media (max-width: 834px) { justify-content: space-between; padding: 14px; font-size: 14px; }
+    /* 小さいスマホで「浮気・不倫調査」が折り返さないように */
+    @media (max-width: 380px) { padding: 14px 8px 14px 10px; font-size: 13px; gap: 4px; }
+  }
+
+  .cnt {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--key);
+    background: var(--key-soft);
+    border-radius: 20px;
+    padding: 0 8px;
+    line-height: 1.7;
+  }
+}

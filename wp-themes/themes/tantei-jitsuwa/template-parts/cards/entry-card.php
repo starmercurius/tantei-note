@@ -1,0 +1,28 @@
+<?php
+/**
+ * 事例のカード（縦型。ループの中で使う）
+ *
+ * @package tantei-jitsuwa
+ */
+
+$tjtw_type    = tjtw_get_case_type_name( get_the_ID() );
+$tjtw_excerpt = tjtw_get_case_excerpt( get_the_ID() );
+?>
+<a href="<?php the_permalink(); ?>" class="entry-card">
+	<div class="thumb">
+		<?php if ( $tjtw_type ) : ?>
+			<span class="cat-label"><?php echo esc_html( $tjtw_type ); ?></span>
+		<?php endif; ?>
+		<div class="img"><?php tjtw_the_card_image(); ?></div>
+		<?php if ( has_post_thumbnail() ) : ?>
+			<span class="img-note">※イメージ</span>
+		<?php endif; ?>
+	</div>
+	<div class="title"><?php the_title(); ?></div>
+	<?php if ( $tjtw_excerpt['outcome'] ) : ?>
+		<p class="snippet"><b><?php echo esc_html( $tjtw_excerpt['outcome'] ); ?></b>｜<?php echo esc_html( $tjtw_excerpt['detail'] ); ?></p>
+	<?php elseif ( $tjtw_excerpt['detail'] ) : ?>
+		<p class="snippet"><?php echo esc_html( $tjtw_excerpt['detail'] ); ?></p>
+	<?php endif; ?>
+	<div class="meta"><i class="fa-regular fa-clock" aria-hidden="true"></i><time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'Y.m.d' ) ); ?></time></div>
+</a>

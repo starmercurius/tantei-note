@@ -1,0 +1,51 @@
+/* ========== よくある質問（details 要素） ========== */
+.faq {
+  details {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    padding: 15px 46px 15px 56px;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.6;
+
+    &::-webkit-details-marker { display: none; }
+  }
+
+  summary::before,
+  details p::before {
+    position: absolute;
+    left: 16px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  summary::before { content: "Q"; top: 13px; background: var(--key); }
+  summary::after { content: "+"; position: absolute; right: 18px; top: 11px; font-size: 22px; font-weight: 400; color: #999; }
+  details[open] summary::after { content: "−"; }
+
+  details p {
+    position: relative;
+    margin: 0 16px;
+    padding: 14px 4px 16px 40px;
+    border-top: 1px dashed var(--line);
+    font-size: 14.5px;
+    color: var(--text-soft);
+  }
+
+  details p::before { content: "A"; left: 0; top: 13px; background: var(--sub); }
+}
