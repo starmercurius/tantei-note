@@ -11,6 +11,9 @@ $tjtw_text    = $tjtw_excerpt['outcome'] ? $tjtw_excerpt['outcome'] : $tjtw_exce
 <a href="<?php the_permalink(); ?>" class="navi-card">
 	<span class="ribbon">PICK UP</span>
 	<div class="img"><?php tjtw_the_card_image(); ?></div>
+	<?php if ( has_post_thumbnail() ) : ?>
+		<span class="img-note">※イメージ</span>
+	<?php endif; ?>
 	<div class="body">
 		<span class="t"><?php the_title(); ?></span>
 		<?php if ( $tjtw_text ) : ?>
