@@ -31,8 +31,7 @@ get_template_part( 'template-parts/sections/cat-band' );
 			?>
 		</main>
 
-		<?php // サイドバーの枠だけ。中身は sidebar.php を作るときに入れる. ?>
-		<aside class="sidebar" id="sidebar"></aside>
+		<?php get_sidebar(); ?>
 	</div>
 </div>
 

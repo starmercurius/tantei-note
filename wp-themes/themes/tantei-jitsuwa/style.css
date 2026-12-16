@@ -1032,10 +1032,10 @@ html:has(.panel[open]) {
 
 /* ========== サイドバーの枠 ========== */
 .sidebar {
-  display: -ms-grid;
-  display: grid;
-  -ms-grid-columns: minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
+  -ms-grid-row-align: stretch;
+      align-self: stretch; /* モックにない指定。サイドバーをメインと同じ高さにして、最後のバナーの追従を効かせる */
   gap: 20px;
   min-width: 0;
   /* iOS Safari でウィジェットが画面幅を超えて広がるのを防ぐ */
@@ -1063,6 +1063,213 @@ html:has(.panel[open]) {
 .widget-title i {
   color: var(--key);
   font-size: 14px;
+}
+
+/* ========== サイドバーの中身 ========== */
+/* ---------- プロフィール ---------- */
+.profile {
+  text-align: center;
+}
+.profile .avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  background: var(--key-soft);
+  color: var(--key);
+  display: -ms-grid;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+}
+.profile .name {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.profile p {
+  font-size: 13px;
+  text-align: left;
+  margin: 0 0 12px;
+  color: var(--text-soft);
+  line-height: 1.75;
+}
+.profile a {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--key);
+  text-decoration: none;
+}
+.profile a i {
+  font-size: 10px;
+  margin-left: 4px;
+}
+
+/* ---------- よく読まれている事例 ---------- */
+.rank-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.rank-list a {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 96px 10px minmax(0, 1fr);
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  align-items: start;
+}
+.rank-list a:hover .t {
+  color: var(--key);
+}
+.rank-list .thumb {
+  position: relative;
+  aspect-ratio: 16/10;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.rank-list .img {
+  position: absolute;
+  inset: 0;
+  background: var(--line); /* アイキャッチがないとき */
+}
+.rank-list .img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rank-list .no {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  display: -ms-grid;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: #888;
+}
+.rank-list li:nth-child(1) .no {
+  background: var(--key);
+}
+.rank-list li:nth-child(2) .no {
+  background: #b04a5e;
+}
+.rank-list li:nth-child(3) .no {
+  background: #c47a87;
+}
+.rank-list .t {
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+/* ---------- 調査の種類 ---------- */
+.cat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cat-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 4px;
+  border-bottom: 1px dashed var(--line);
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+}
+.cat-list a::before {
+  content: "\f054";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 10px;
+  color: var(--key);
+  margin-right: 8px;
+}
+.cat-list a:hover {
+  color: var(--key);
+}
+.cat-list a span:first-child {
+  flex: 1;
+}
+.cat-list .cnt {
+  font-size: 12px;
+  color: #999;
+}
+
+/* ---------- 探偵の窓口のバナー ---------- */
+.sister-banner {
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(150deg, #e4473c 0%, #b8263a 100%);
+  padding: 22px 16px 20px;
+}
+.sister-banner .s {
+  font-size: 12px;
+  opacity: 0.95;
+}
+.sister-banner .m {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 4px 0 6px;
+}
+.sister-banner .m i {
+  font-size: 18px;
+  margin-right: 6px;
+}
+.sister-banner .chips {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.sister-banner .chips span {
+  background: #fff;
+  color: var(--cta);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 20px;
+}
+.sister-banner .go {
+  display: inline-block;
+  background: #fff;
+  color: var(--key);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 20px;
+  border-radius: 30px;
+}
+
+/* 2カラムのときだけ、スクロールに追従する */
+.widget-sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 16px;
+}
+@media (max-width: 1023px) {
+  .widget-sticky {
+    position: static;
+  }
 }
 
 /* ========== フッター ========== */

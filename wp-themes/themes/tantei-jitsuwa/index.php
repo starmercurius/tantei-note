@@ -32,8 +32,7 @@ get_header();
 			<?php endif; ?>
 		</main>
 
-		<?php // サイドバーの枠だけ。中身は sidebar.php を作るときに入れる. ?>
-		<aside class="sidebar" id="sidebar"></aside>
+		<?php get_sidebar(); ?>
 	</div>
 </div>
 
