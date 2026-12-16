@@ -14,3 +14,10 @@ define( 'TJTW_MADO_URL', 'https://tantei-mado.jp/' );
 
 // 運営会社名。仮の値なので、公開前に正式な会社名に置き換える.
 define( 'TJTW_COMPANY_NAME', '株式会社○○' );
+
+// カテゴリーのスラッグ。仮の値で、変えるときは管理画面のカテゴリーとここを合わせる.
+define( 'TJTW_CAT_CASE', 'jirei' );
+define( 'TJTW_CAT_COLUMN', 'column' );
+
+// 調査の種類（「事例」の子カテゴリー）。この順に表示する.
+define( 'TJTW_CAT_TYPES', array( 'uwaki', 'sokou', 'kekkon', 'hitosagashi' ) );

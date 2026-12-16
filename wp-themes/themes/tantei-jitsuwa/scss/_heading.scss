@@ -1,0 +1,20 @@
+/* ========== メインカラムの見出し ========== */
+.main h2 {
+  font-size: 21px;
+  line-height: 1.5;
+  margin: 56px 0 22px;
+  padding: 12px 16px 12px 18px;
+  background: var(--key-soft);
+  border-left: 6px solid var(--key);
+  border-radius: 0 6px 6px 0;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  @media (max-width: 600px) { font-size: 18.5px; }
+
+  &:first-child { margin-top: 0; }
+  small { font-size: 11px; color: var(--key); letter-spacing: .18em; font-weight: 500; }
+}

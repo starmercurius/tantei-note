@@ -29,6 +29,9 @@ function tjtw_setup() {
 }
 add_action( 'after_setup_theme', 'tjtw_setup' );
 
+// 記号の自動変換を止める（日本語の文中の "…" が、両側とも閉じる引用符になるため）.
+add_filter( 'run_wptexturize', '__return_false' );
+
 /**
  * テーマ内のファイルの更新日時を返す（CSS・JS の更新をブラウザーに反映させるための番号）
  *

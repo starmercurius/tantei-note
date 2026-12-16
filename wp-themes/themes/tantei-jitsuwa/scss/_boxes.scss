@@ -1,0 +1,45 @@
+/* ========== 本文の部品：文章・ボックス・チェックリスト ========== */
+.about-text p { font-size: 15px; margin: 0 0 1em; }
+
+.blank-box {
+  position: relative;
+  border: 2px solid var(--key);
+  border-radius: 8px;
+  padding: 26px 20px 14px;
+  margin: 34px 0 0;
+}
+
+.policy-box::before {
+  content: "掲載ポリシー";
+  position: absolute;
+  top: -14px;
+  left: 16px;
+  background: var(--key);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 14px;
+  border-radius: 4px;
+}
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    position: relative;
+    padding: 6px 0 6px 28px;
+    font-size: 14.5px;
+    line-height: 1.7;
+
+    &::before {
+      content: "✓";
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      color: var(--key);
+      font-weight: 700;
+    }
+  }
+}
