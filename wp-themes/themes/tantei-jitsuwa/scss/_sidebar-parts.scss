@@ -116,12 +116,60 @@
     &:hover { color: var(--key); }
 
     span:first-child { flex: 1; }
+
+    /* 件数のない項目（記事ページのお役立ちコラム）。タイトルが折り返すため */
+    span:only-child { line-height: 1.6; }
   }
 
   .cnt { font-size: 12px; color: #999; }
 }
 
-/* ---------- 探偵の窓口のバナー ---------- */
+/* ---------- 一覧へのリンク（記事ページのお役立ちコラム） ---------- */
+.widget-more {
+  display: block;
+  text-align: right;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--key);
+  text-decoration: none;
+
+  i { margin-left: 6px; }
+
+  &:hover { text-decoration: underline; }
+}
+
+/* ---------- 探偵の窓口のバナー（記事ページ用。小さめで、アイコンとチップなし） ---------- */
+.side-sister {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 8px;
+  padding: 18px 14px;
+  color: #fff;
+  background: linear-gradient(150deg, #e4473c 0%, #b8263a 100%);
+
+  .s { font-size: 12px; }
+
+  .m {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    margin: 2px 0 10px;
+  }
+
+  .go {
+    display: inline-block;
+    background: #fff;
+    color: var(--key);
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 6px 18px;
+    border-radius: 30px;
+  }
+}
+
+/* ---------- 探偵の窓口のバナー（トップなど） ---------- */
 .sister-banner {
   display: block;
   text-decoration: none;
