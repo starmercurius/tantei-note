@@ -1,17 +1,25 @@
 <?php
 /**
- * 編集部のおすすめ（2件）
+ * 編集部のおすすめ
  *
- * 選び方が決まるまでの仮の条件：アイキャッチのある事例を古い順に2件。
+ * 分類「編集部おすすめ」のどれかが付いた記事から、表示のたびにランダムに選ぶ。
+ * 事例・コラムのどちらも対象。画像の上に文字を重ねるため、アイキャッチのない記事は選ばない.
  *
  * @package tantei-jitsuwa
  */
 
 $tjtw_query = new WP_Query(
 	array(
-		'category_name'       => TJTW_CAT_CASE,
-		'posts_per_page'      => 2,
-		'order'               => 'ASC',
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => TJTW_PICKUP_COUNT,
+		'orderby'             => 'rand',
+		'tax_query'           => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+			array(
+				'taxonomy' => TJTW_TAX_PICKUP,
+				'operator' => 'EXISTS',
+			),
+		),
 		'meta_key'            => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 		'ignore_sticky_posts' => true,
 		'no_found_rows'       => true,

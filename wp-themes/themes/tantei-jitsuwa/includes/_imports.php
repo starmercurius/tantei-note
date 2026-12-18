@@ -20,3 +20,4 @@ require_once __DIR__ . '/cards.php';
 require_once __DIR__ . '/breadcrumb.php';
 require_once __DIR__ . '/toc.php';
 require_once __DIR__ . '/related.php';
+require_once __DIR__ . '/pickup.php';
