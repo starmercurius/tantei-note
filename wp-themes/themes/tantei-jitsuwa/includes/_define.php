@@ -21,3 +21,7 @@ define( 'TJTW_CAT_COLUMN', 'column' );
 
 // 調査の種類（「事例」の子カテゴリー）。この順に表示する.
 define( 'TJTW_CAT_TYPES', array( 'uwaki', 'sokou', 'kekkon', 'hitosagashi' ) );
+
+// トップの「編集部のおすすめ」の記事を選ぶための分類（管理画面だけで使う）と、表示する件数.
+define( 'TJTW_TAX_PICKUP', 'tjtw_pickup' );
+define( 'TJTW_PICKUP_COUNT', 2 );
