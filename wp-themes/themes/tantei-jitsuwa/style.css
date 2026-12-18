@@ -2085,6 +2085,13 @@ html:has(.panel[open]) {
   font-weight: 500;
 }
 
+/* 閲覧の記録がまだないとき */
+.rank-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
 /* ---------- 調査の種類 ---------- */
 .cat-list {
   list-style: none;
