@@ -2,24 +2,29 @@
 /**
  * サイドバー
  *
- * 今の中身はトップページ用。記事ページ用の並びは、記事のサイドバーを作るときに足す.
+ * 記事ページ（事例・コラム）とそれ以外とで中身を変える（ガイド 7章）.
+ * - 記事: 検索、よく読まれている事例、調査の種類、お役立ちコラム、探偵の窓口のバナー（小）
+ * - それ以外（トップなど）: 検索、プロフィール、よく読まれている事例、調査の種類、探偵の窓口のバナー
  *
  * @package tantei-jitsuwa
  */
 
-$tjtw_types = tjtw_get_case_types();
+$tjtw_is_article = is_single();
+$tjtw_types      = tjtw_get_case_types();
 ?>
 <aside class="sidebar" id="sidebar">
 	<div class="widget">
 		<?php get_search_form(); ?>
 	</div>
 
-	<div class="widget profile">
-		<div class="avatar"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
-		<div class="name">探偵実話 編集部</div>
-		<p>提携探偵社から寄稿された調査記録を、編集部が確認・編集して掲載しています。相談から調査、その後までをありのままにお伝えします。</p>
-		<a href="<?php echo esc_url( home_url( '/#about' ) ); ?>">このサイトについて<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
-	</div>
+	<?php if ( ! $tjtw_is_article ) : ?>
+		<div class="widget profile">
+			<div class="avatar"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
+			<div class="name">探偵実話 編集部</div>
+			<p>提携探偵社から寄稿された調査記録を、編集部が確認・編集して掲載しています。相談から調査、その後までをありのままにお伝えします。</p>
+			<a href="<?php echo esc_url( home_url( '/#about' ) ); ?>">このサイトについて<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+		</div>
+	<?php endif; ?>
 
 	<?php get_template_part( 'template-parts/loops/popular' ); ?>
 
@@ -34,10 +39,20 @@ $tjtw_types = tjtw_get_case_types();
 		</div>
 	<?php endif; ?>
 
-	<a href="<?php echo esc_url( TJTW_MADO_URL ); ?>" class="sister-banner">
-		<div class="s">どの探偵社がいいか迷ったら</div>
-		<div class="m"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>探偵の窓口</div>
-		<div class="chips"><span>相談無料</span><span>匿名OK</span><span>優良探偵のみ</span></div>
-		<span class="go">探偵社の紹介を受ける</span>
-	</a>
+	<?php if ( $tjtw_is_article ) : ?>
+		<?php get_template_part( 'template-parts/loops/side-columns' ); ?>
+
+		<a href="<?php echo esc_url( TJTW_MADO_URL ); ?>" class="side-sister">
+			<div class="s">どの探偵社がいいか迷ったら</div>
+			<div class="m">探偵の窓口</div>
+			<span class="go">探偵社の紹介を受ける</span>
+		</a>
+	<?php else : ?>
+		<a href="<?php echo esc_url( TJTW_MADO_URL ); ?>" class="sister-banner">
+			<div class="s">どの探偵社がいいか迷ったら</div>
+			<div class="m"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>探偵の窓口</div>
+			<div class="chips"><span>相談無料</span><span>匿名OK</span><span>優良探偵のみ</span></div>
+			<span class="go">探偵社の紹介を受ける</span>
+		</a>
+	<?php endif; ?>
 </aside>
