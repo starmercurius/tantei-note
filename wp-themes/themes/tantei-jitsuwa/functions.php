@@ -43,14 +43,14 @@ function tjtw_asset_version( $path ) {
 }
 
 /**
- * 外部のフォント・アイコンの読み込み
+ * フォント・アイコンの読み込み
  *
- * 仮に CDN から読み込んでいる。テーマに同梱する場合は、この関数と tjtw_resource_hints() を変える。
+ * Noto Sans JP は Google Fonts から、Font Awesome はテーマに同梱したもの（css/ と webfonts/）を読み込む。
  */
 function tjtw_enqueue_fonts() {
 	// URL にバージョンを付けると Google Fonts が正しく動かないことがあるため null にする.
 	wp_enqueue_style( 'tjtw-noto-sans-jp', 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
-	wp_enqueue_style( 'tjtw-font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css', array(), '6.5.2' );
+	wp_enqueue_style( 'tjtw-font-awesome', get_theme_file_uri( 'css/font-awesome.min.css' ), array(), '6.5.2' );
 }
 
 /**
