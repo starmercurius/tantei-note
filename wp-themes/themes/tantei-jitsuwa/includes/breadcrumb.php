@@ -10,13 +10,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * 記事のパンくずを出力する（ホーム > カテゴリー > タイトル）
+ * パンくずを出力する（記事はホーム > カテゴリー > タイトル、固定ページと404はホーム > タイトル）
  *
- * ループの中で使う。長いタイトルは20文字で省略する。
+ * 記事と固定ページでは、ループの中で引数なしで使う。長いタイトルは20文字で省略する。
+ *
+ * @param string $title 投稿がないページ（404）で出すタイトル.
  */
-function tjtw_the_breadcrumb() {
-	$category = tjtw_get_main_category( get_the_ID() );
-	$title    = wp_strip_all_tags( get_post()->post_title );
+function tjtw_the_breadcrumb( $title = '' ) {
+	$category = null;
+	if ( '' === $title ) {
+		$category = tjtw_get_main_category( get_the_ID() );
+		$title    = wp_strip_all_tags( get_post()->post_title );
+	}
 	if ( mb_strlen( $title ) > 20 ) {
 		$title = mb_substr( $title, 0, 20 ) . '…';
 	}
