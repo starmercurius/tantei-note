@@ -19,7 +19,9 @@ get_template_part( 'template-parts/sections/cat-band' );
 			<?php
 			get_template_part( 'template-parts/loops/new-cases' );
 			get_template_part( 'template-parts/loops/pickup' );
-			get_template_part( 'template-parts/loops/columns' );
+
+			// お役立ちコラムは、公開時には表示しない。表示するときは、次の行のコメントを外す.
+			// get_template_part( 'template-parts/loops/columns' );
 
 			// 表示設定が「最新の投稿」のときは、記事の本文が並ばないように何も出さない.
 			if ( is_page() ) {

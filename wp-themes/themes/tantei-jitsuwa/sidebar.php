@@ -3,7 +3,7 @@
  * サイドバー
  *
  * 記事ページ（事例・コラム）とそれ以外とで中身を変える（ガイド 7章）.
- * - 記事: 検索、よく読まれている事例、調査の種類、お役立ちコラム、探偵の窓口のバナー（小）
+ * - 記事: 検索、よく読まれている事例、調査の種類、お役立ちコラム（公開時は表示しない）、探偵の窓口のバナー（小）
  * - それ以外（トップなど）: 検索、プロフィール、よく読まれている事例、調査の種類、探偵の窓口のバナー
  *
  * @package tantei-jitsuwa
@@ -40,8 +40,10 @@ $tjtw_types      = tjtw_get_case_types();
 	<?php endif; ?>
 
 	<?php if ( $tjtw_is_article ) : ?>
-		<?php get_template_part( 'template-parts/loops/side-columns' ); ?>
-
+		<?php
+		// お役立ちコラムは、公開時には表示しない。表示するときは、次の行のコメントを外す.
+		// get_template_part( 'template-parts/loops/side-columns' );
+		?>
 		<a href="<?php echo esc_url( TJTW_MADO_URL ); ?>" class="side-sister">
 			<div class="s">どの探偵社がいいか迷ったら</div>
 			<div class="m">探偵の窓口</div>
