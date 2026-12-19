@@ -25,25 +25,19 @@ function tjtw_the_card_image() {
 }
 
 /**
- * 事例の抜粋を、最初の「｜」で結末と詳細に分ける
+ * 事例のカードに出す、結末と詳細（依頼者・期間・費用）を返す
  *
- * 例：「結末：慰謝料120万円・再構築｜30代後半・女性／調査3日間・297,000円」
- * 「｜」がない抜粋は、全体を詳細として返す。抜粋が未入力なら、どちらも空文字（本文からは作らない）。
+ * 値は ACF の入力欄で入れる。表示が ACF に左右されないように、WordPress の関数で読む。
+ * 抜粋は description 用の要約なので、カードには使わない。
  *
- * @param int|WP_Post $post 記事.
- * @return array{outcome: string, detail: string}
+ * @param int $post_id 記事の ID.
+ * @return array{outcome: string, detail: string} 例：「結末：慰謝料120万円・再構築」「30代後半・女性／調査3日間・297,000円」。未入力なら空文字.
  */
-function tjtw_get_case_excerpt( $post ) {
-	$parts = explode( '｜', trim( get_post( $post )->post_excerpt ), 2 );
+function tjtw_get_case_summary( $post_id ) {
+	$outcome = trim( (string) get_post_meta( $post_id, 'tjtw_outcome', true ) );
 
-	if ( 2 === count( $parts ) ) {
-		return array(
-			'outcome' => trim( $parts[0] ),
-			'detail'  => trim( $parts[1] ),
-		);
-	}
 	return array(
-		'outcome' => '',
-		'detail'  => $parts[0],
+		'outcome' => '' !== $outcome ? '結末：' . $outcome : '',
+		'detail'  => trim( (string) get_post_meta( $post_id, 'tjtw_case_detail', true ) ),
 	);
 }
