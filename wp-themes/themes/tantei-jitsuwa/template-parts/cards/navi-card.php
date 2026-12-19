@@ -5,8 +5,8 @@
  * @package tantei-jitsuwa
  */
 
-$tjtw_excerpt = tjtw_get_case_excerpt( get_the_ID() );
-$tjtw_text    = $tjtw_excerpt['outcome'] ? $tjtw_excerpt['outcome'] : $tjtw_excerpt['detail'];
+$tjtw_summary = tjtw_get_case_summary( get_the_ID() );
+$tjtw_text    = $tjtw_summary['outcome'] ? $tjtw_summary['outcome'] : $tjtw_summary['detail'];
 ?>
 <a href="<?php the_permalink(); ?>" class="navi-card">
 	<span class="ribbon">PICK UP</span>

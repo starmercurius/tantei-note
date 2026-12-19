@@ -15,6 +15,9 @@ define( 'TJTW_MADO_URL', 'https://tantei-mado.jp/' );
 // 運営会社名。仮の値なので、公開前に正式な会社名に置き換える.
 define( 'TJTW_COMPANY_NAME', '株式会社○○' );
 
+// アイキャッチのないページの OGP の画像。仮の画像なので、公開前に専用の画像（1200×630px）に置き換える.
+define( 'TJTW_OGP_IMAGE', 'images/case-012.jpg' );
+
 // カテゴリーのスラッグ。仮の値で、変えるときは管理画面のカテゴリーとここを合わせる.
 define( 'TJTW_CAT_CASE', 'jirei' );
 define( 'TJTW_CAT_COLUMN', 'column' );

@@ -1,0 +1,88 @@
+{
+    "key": "group_tjtw_card",
+    "title": "カードの表示",
+    "fields": [
+        {
+            "key": "field_tjtw_outcome",
+            "label": "結末（事例だけ）",
+            "name": "tjtw_outcome",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "先頭の「結末：」は自動で付くので、書かない。",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "慰謝料120万円・再構築",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tjtw_case_detail",
+            "label": "依頼者・期間・費用（事例だけ）",
+            "name": "tjtw_case_detail",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "「依頼者／期間・費用」の形で書く。",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "30代後半・女性／調査3日間・297,000円",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tjtw_subtitle",
+            "label": "副題（コラムだけ）",
+            "name": "tjtw_subtitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "コラムの一覧で、タイトルの下に出る。",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "探偵の調査報告書には何が書かれているのか",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1797689091
+}

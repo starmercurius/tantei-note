@@ -9,7 +9,7 @@
 
 $tjtw_compact = ! empty( $args['compact'] );
 $tjtw_type    = tjtw_get_case_type_name( get_the_ID() );
-$tjtw_excerpt = tjtw_get_case_excerpt( get_the_ID() );
+$tjtw_summary = tjtw_get_case_summary( get_the_ID() );
 ?>
 <a href="<?php the_permalink(); ?>" class="entry-card">
 	<div class="thumb">
@@ -22,10 +22,10 @@ $tjtw_excerpt = tjtw_get_case_excerpt( get_the_ID() );
 		<?php endif; ?>
 	</div>
 	<div class="title"><?php the_title(); ?></div>
-	<?php if ( $tjtw_excerpt['outcome'] ) : ?>
-		<p class="snippet"><b><?php echo esc_html( $tjtw_excerpt['outcome'] ); ?></b><?php echo $tjtw_compact ? '' : esc_html( '｜' . $tjtw_excerpt['detail'] ); ?></p>
-	<?php elseif ( $tjtw_excerpt['detail'] ) : ?>
-		<p class="snippet"><?php echo esc_html( $tjtw_excerpt['detail'] ); ?></p>
+	<?php if ( $tjtw_summary['outcome'] ) : ?>
+		<p class="snippet"><b><?php echo esc_html( $tjtw_summary['outcome'] ); ?></b><?php echo ! $tjtw_compact && $tjtw_summary['detail'] ? esc_html( '｜' . $tjtw_summary['detail'] ) : ''; ?></p>
+	<?php elseif ( $tjtw_summary['detail'] ) : ?>
+		<p class="snippet"><?php echo esc_html( $tjtw_summary['detail'] ); ?></p>
 	<?php endif; ?>
 	<?php if ( ! $tjtw_compact ) : ?>
 		<div class="meta"><i class="fa-regular fa-clock" aria-hidden="true"></i><time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'Y.m.d' ) ); ?></time></div>
